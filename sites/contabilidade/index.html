@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prumo Contabilidade · contador para pequena empresa</title>
+<meta name="description" content="Contabilidade para MEI e pequenas empresas. Veja que documentos separar para o seu tipo de empresa, o horário de hoje e chame pelo WhatsApp.">
+<meta name="theme-color" content="#ffe14d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ffe14d'/%3E%3Cpath d='M16 5v16' stroke='%23121212' stroke-width='2.4'/%3E%3Cpath d='M10 21h12l-6 7z' fill='%23121212'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Prumo Contabilidade · contador para pequena empresa">
+<meta property="og:description" content="Contabilidade para MEI e pequenas empresas. Veja que documentos separar e chame pelo WhatsApp.">
+<meta property="og:image" content="img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ============ CORES E MEDIDAS ============ */
+:root {
+  --marca: #ffe14d;          /* amarelo de marca-texto */
+  --marca-forte: #f2c800;
+  --tinta: #121212;          /* texto e botões */
+  --tinta-suave: #4d4d4d;
+  --papel: #ffffff;
+  --cinza: #f3f3ef;          /* faixas claras */
+  --linha: #e2e2dc;
+  --aberto: #1f7a45;
+  --fechado: #b3261e;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --margem: clamp(1.25rem, 4.5vw, 5rem);
+  --largura: 76rem;
+}
+
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans.woff2") format("woff2"); font-weight: 100 700; font-stretch: 85% 100%; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body {
+  margin: 0; background: var(--papel); color: var(--tinta);
+  font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -.02em; line-height: 1.05; text-wrap: balance; overflow-wrap: break-word; }
+h2 { font-size: clamp(1.9rem, 1.3rem + 2.7vw, 3.6rem); font-stretch: 88%; hyphens: auto; }
+h3 { font-size: clamp(1.2rem, 1.1rem + .4vw, 1.4rem); letter-spacing: -.01em; line-height: 1.2; }
+p { margin: 0; text-wrap: pretty; }
+a { color: var(--tinta); text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+::selection { background: var(--marca); }
+:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; border-radius: 2px; }
+.suave { color: var(--tinta-suave); }
+.mono, .num { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.grifo { background: linear-gradient(transparent 58%, var(--marca) 58%, var(--marca) 94%, transparent 94%); padding: 0 .08em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.faixa { padding: clamp(4rem, 9vw, 8rem) var(--margem); }
+.cinza { background: var(--cinza); }
+.miolo { max-width: var(--largura); margin: 0 auto; }
+.pular { position: absolute; left: .75rem; top: -4rem; z-index: 100; padding: .75rem 1rem; background: var(--tinta); color: #fff; font-weight: 700; }
+.pular:focus { top: .75rem; }
+.so-leitor { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ============ BOTÕES ============ */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em; max-width: 100%;
+  min-height: 3.25rem; padding: .8em 1.5em; border: 0; border-radius: 4px; text-align: center;
+  background: var(--tinta); color: #fff;
+  font: inherit; font-weight: 700; font-size: 1.0625rem; line-height: 1.2; text-decoration: none; cursor: pointer;
+  transition: transform 160ms var(--ease-out), background-color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+.botao svg { width: 1.25em; height: 1.25em; flex: none; }
+.botao:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .botao:hover { background: #2e2e2e; } }
+.botao.contorno { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 2px currentColor; }
+@media (hover: hover) and (pointer: fine) { .botao.contorno:hover { background: var(--marca); } }
+.link-wa { display: inline-flex; align-items: center; gap: .45em; min-height: 44px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 2px; }
+.link-wa svg { width: 1.1em; height: 1.1em; flex: none; }
+
+/* ============ SELO ============ */
+.selo { display: inline-flex; align-items: center; gap: .5em; font-weight: 600; font-size: .9375rem; line-height: 1.3; }
+.selo::before { content: ""; width: .7em; height: .7em; border-radius: 50%; background: #8a8a85; flex: none; }
+.selo[data-estado="aberto"]::before { background: var(--aberto); }
+.selo[data-estado="fechando"]::before { background: #c27c0e; }
+.selo[data-estado="fechado"]::before { background: var(--fechado); }
+
+/* ============ ABERTURA: cartaz ============ */
+.cartaz { background: var(--marca); }
+.cartaz .topo { display: flex; justify-content: space-between; align-items: center; gap: .5rem 1.5rem; flex-wrap: wrap; padding: 1rem var(--margem); }
+.marca-nome { min-width: 0; overflow-wrap: anywhere; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 700; font-size: 1.2rem; letter-spacing: -.01em; text-decoration: none; }
+.marca-nome svg { width: 1.1em; height: 1.6em; }
+.menu { min-width: 0; }
+.menu ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.menu a { overflow-wrap: anywhere; }
+.menu a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+.cartaz .oferta { padding: clamp(2rem, 6vw, 5.5rem) var(--margem) clamp(2rem, 4vw, 3.5rem); display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: end; max-width: calc(var(--largura) + 2 * var(--margem)); }
+.cartaz h1 { font-size: min(clamp(2.6rem, 1.2rem + 5vw, 6.4rem), 11vw); font-stretch: 85%; line-height: .95; letter-spacing: -.035em; }
+.cartaz .lado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; justify-items: start; }
+.cartaz .lado > p { max-width: 34ch; font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); }
+.cartaz figure { margin: 0 var(--margem); position: relative; }
+.cartaz figure img { width: 100%; height: clamp(16rem, 34vw, 30rem); object-fit: cover; object-position: 50% 45%; }
+.cartaz .grifo { background: linear-gradient(transparent 62%, var(--papel) 62%, var(--papel) 92%, transparent 92%); }
+@media (max-width: 860px) {
+  .menu ul { gap: 0 1rem; font-size: .9375rem; }
+  .cartaz .oferta { grid-template-columns: minmax(0, 1fr); }
+  .cartaz figure { margin: 0; }
+  .cartaz figure img { height: auto; aspect-ratio: 16 / 10; }
+}
+@media (max-width: 560px) {
+  .menu { width: 100%; }
+  .menu ul { justify-content: space-between; }
+}
+
+/* ============ SERVIÇOS ============ */
+.serv-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.serv-grade .cabeca p { margin-top: 1.25rem; max-width: 36ch; }
+.serv-grade figure { margin: 2rem 0 0; }
+.serv-grade figure img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.servicos { margin: 0; padding: 0; list-style: none; }
+.servicos li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1rem; align-items: baseline; padding: 1.3rem 0; border-top: 1px solid var(--linha); }
+.servicos li:last-child { border-bottom: 1px solid var(--linha); }
+.servicos p { grid-column: 1; }
+.servicos .link-wa { grid-column: 2; grid-row: 1 / span 2; align-self: center; font-size: .9375rem; white-space: nowrap; }
+@media (max-width: 860px) { .serv-grade { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 560px) { .servicos li { grid-template-columns: minmax(0, 1fr); } .servicos .link-wa { grid-column: 1; grid-row: auto; white-space: normal; } }
+
+/* ============ DOCUMENTOS ============ */
+.docs-cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
+.docs-cabeca p { max-width: 40ch; }
+.docs-cabeca > * { min-width: 0; }
+/* a lista fica numa pasta amarela; o que já foi separado ganha marca-texto */
+.docs { position: relative; max-width: 54rem; margin-top: 4.5rem; padding: clamp(1rem, 2.5vw, 1.75rem); display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(1rem, 2.5vw, 1.5rem); background: var(--marca); border: 2px solid var(--tinta); border-radius: 0 10px 10px 10px; }
+.docs::before { content: "Pasta da empresa"; position: absolute; bottom: 100%; left: -2px; padding: .55rem 1.25rem .45rem; background: var(--marca); border: 2px solid var(--tinta); border-bottom: 0; border-radius: 10px 10px 0 0; font-family: "IBM Plex Mono", monospace; font-size: .875rem; }
+.docs .escolhas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem clamp(1rem, 3vw, 2rem); align-content: start; }
+.docs .opcao label { background: var(--papel); }
+.docs .opcao input:checked + label { background: var(--papel); box-shadow: inset 0 0 0 3px var(--tinta); }
+.docs fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+.docs legend { padding: 0; margin-bottom: .75rem; font-weight: 700; font-size: 1.125rem; }
+.opcoes { display: grid; grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+.opcao { position: relative; }
+.opcao input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.opcao label { display: flex; align-items: center; gap: .85rem; min-height: 52px; padding: .55rem 1rem; box-shadow: inset 0 0 0 1.5px var(--linha); cursor: pointer; line-height: 1.25; overflow-wrap: anywhere; transition: background-color 160ms ease, box-shadow 160ms ease; }
+.opcao label small { display: block; font-weight: 400; color: var(--tinta-suave); font-size: .8125rem; }
+.opcao label::before { content: ""; flex: none; width: 1.2rem; height: 1.2rem; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--tinta); }
+.opcao input[type="checkbox"] + label::before { border-radius: 2px; }
+.opcao input:checked + label { background: var(--marca); box-shadow: inset 0 0 0 2px var(--tinta); font-weight: 700; }
+.opcao input[type="radio"]:checked + label::before { box-shadow: inset 0 0 0 2px var(--tinta), inset 0 0 0 5px var(--marca), inset 0 0 0 10px var(--tinta); }
+.opcao input[type="checkbox"]:checked + label::before { background: var(--tinta) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23ffe14d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; box-shadow: none; }
+.opcao input:focus-visible + label { outline: 3px solid var(--tinta); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) { .opcao input:not(:checked) + label:hover { background: var(--cinza); } }
+.docs .resultado { padding: clamp(1.25rem, 3vw, 2rem); background: var(--papel); border: 2px solid var(--tinta); display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; align-content: start; }
+.resultado .topo-lista { display: flex; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; flex-wrap: wrap; }
+.resultado h3 { font-size: clamp(1.35rem, 1.15rem + .8vw, 1.8rem); }
+.resultado .contagem { font-family: "IBM Plex Mono", monospace; font-size: .9375rem; }
+.lista { margin: 0; padding: 0; list-style: none; }
+.lista li { position: relative; }
+.lista input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.lista label { display: grid; grid-template-columns: 1.3rem minmax(0, 1fr); gap: .1rem .85rem; padding: .65rem .25rem; min-height: 48px; cursor: pointer; overflow-wrap: anywhere; border-bottom: 1px dashed var(--linha); }
+.lista label::before { content: ""; grid-row: 1 / span 2; margin-top: .2rem; width: 1.3rem; height: 1.3rem; box-shadow: inset 0 0 0 2px var(--tinta); }
+.lista small { grid-column: 2; color: var(--tinta-suave); font-size: .875rem; }
+.lista input:checked + label::before { background: var(--marca) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23121212' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+.lista label span { justify-self: start; }
+.lista input:checked + label span { text-decoration: underline; text-decoration-color: var(--marca); text-decoration-thickness: .5em; text-underline-offset: -.35em; text-decoration-skip-ink: none; }
+.lista input:focus-visible + label { outline: 3px solid var(--tinta); outline-offset: 1px; }
+.lista .novo { animation: item-entra 260ms var(--ease-out); }
+@keyframes item-entra { from { opacity: 0; transform: translateY(-4px); } }
+.resultado .nota { font-size: .875rem; }
+@media (max-width: 700px) { .docs .escolhas { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ PORTE ============ */
+.porte-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+.porte-grade .cabeca p { margin-top: 1.25rem; max-width: 38ch; }
+.porte-grade figure { margin: 2rem 0 0; }
+.porte-grade figure img { aspect-ratio: 3 / 2; object-fit: cover; width: 100%; }
+.tabela-porte { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.tabela-porte th, .tabela-porte td { padding: 1rem .75rem; text-align: left; border-bottom: 1px solid var(--linha); vertical-align: top; overflow-wrap: break-word; }
+.tabela-porte td { overflow-wrap: normal; }
+.tabela-porte .valor { white-space: nowrap; }
+@media (max-width: 420px) {
+  .tabela-porte thead { display: none; }
+  .tabela-porte, .tabela-porte tbody, .tabela-porte tr, .tabela-porte th, .tabela-porte td { display: block; width: auto; }
+  .tabela-porte tr { padding: .9rem 0; border-bottom: 1px solid var(--linha); }
+  .tabela-porte th, .tabela-porte td { padding: 0; border: 0; }
+  .tabela-porte td { margin-top: .25rem; }
+  .tabela-porte .valor { white-space: normal; }
+}
+.tabela-porte thead th { font-size: .875rem; font-weight: 600; color: var(--tinta-suave); border-bottom: 2px solid var(--tinta); }
+.tabela-porte tbody th { font-weight: 700; width: 34%; }
+.tabela-porte td { font-family: "IBM Plex Mono", monospace; font-size: .9375rem; }
+.tabela-porte td a { font-family: "IBM Plex Sans", sans-serif; font-weight: 600; }
+.fonte { margin-top: 1rem; font-size: .875rem; }
+@media (max-width: 860px) { .porte-grade { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ PARA QUEM ============ */
+.quem { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 1rem; margin-top: 2.5rem; }
+.quem figure { margin: 0; position: relative; }
+.quem figure:first-child { grid-row: 1 / span 3; }
+.quem img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16 / 9; }
+.quem figure:first-child img { aspect-ratio: auto; min-height: 100%; }
+.quem figcaption { position: absolute; left: 0; bottom: 0; padding: .35rem .7rem; background: var(--marca); font-weight: 700; font-size: .9375rem; }
+.quem-cabeca p { margin-top: 1rem; max-width: 46ch; }
+@media (max-width: 860px) {
+  .quem { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .quem figure:first-child { grid-row: auto; grid-column: 1 / -1; }
+  .quem figure:first-child img { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 420px) { .quem { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ COMO COMEÇA ============ */
+.comeca { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); background: var(--tinta); color: #fff; }
+.comeca figure { margin: 0; position: relative; min-height: 24rem; }
+.comeca figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.comeca .texto { padding: clamp(3rem, 7vw, 6rem) var(--margem); align-self: center; }
+.comeca h2 { color: #fff; }
+.passos { margin: 2rem 0; padding: 0; list-style: none; counter-reset: p; display: grid; gap: 1.25rem; }
+.passos li { counter-increment: p; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 1rem; }
+.passos li::before { content: counter(p); display: grid; place-items: center; width: 2.5rem; height: 2.5rem; background: var(--marca); color: var(--tinta); font-family: "IBM Plex Mono", monospace; font-weight: 500; }
+.passos li > div { min-width: 0; overflow-wrap: anywhere; }
+.passos strong { display: block; font-size: 1.125rem; }
+.passos span { color: #cfcfca; }
+.comeca .botao { background: var(--marca); color: var(--tinta); }
+@media (hover: hover) and (pointer: fine) { .comeca .botao:hover { background: #fff; } }
+.comeca :focus-visible { outline-color: var(--marca); }
+@media (max-width: 860px) {
+  .comeca { grid-template-columns: minmax(0, 1fr); }
+  .comeca figure { min-height: 0; }
+  .comeca figure img { position: static; aspect-ratio: 16 / 10; }
+}
+
+/* ============ HORÁRIO E ENDEREÇO: ficha de cadastro ============ */
+.ficha-cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem 3rem; }
+.ficha-cabeca .estado { font-weight: 700; font-size: clamp(1.25rem, 1.05rem + .8vw, 1.75rem); }
+.ficha-cabeca .estado .selo { font: inherit; }
+.ficha-cabeca .estado .selo::before { width: .45em; height: .45em; }
+.ficha { margin-top: clamp(2rem, 4vw, 3rem); display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, .9fr); background: var(--papel); border: 2px solid var(--tinta); }
+.ficha-col { padding: clamp(1.25rem, 2.5vw, 2rem); min-width: 0; }
+.ficha-col + .ficha-col { border-left: 2px solid var(--tinta); }
+.ficha-rotulo { margin: 0 0 1rem; padding-bottom: .6rem; border-bottom: 1px solid var(--tinta); font-family: "IBM Plex Mono", monospace; font-size: .875rem; }
+.semana { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.semana th, .semana td { padding: .5rem 0; text-align: left; border-bottom: 1px dashed var(--linha); overflow-wrap: anywhere; }
+.semana td { text-align: right; font-variant-numeric: tabular-nums; }
+.semana th { font-weight: 400; }
+.semana tr.hoje th, .semana tr.hoje td { font-weight: 700; }
+.semana tr.hoje span { background: linear-gradient(transparent 55%, var(--marca) 55%, var(--marca) 95%, transparent 95%); }
+.ficha .dica { margin-top: 1rem; font-size: .9375rem; }
+.endereco { font-style: normal; font-weight: 700; font-size: clamp(1.3rem, 1.1rem + .7vw, 1.7rem); letter-spacing: -.015em; line-height: 1.2; }
+.ficha .ref { margin-top: .75rem; }
+.ficha dl { margin: 0; display: grid; gap: 1.1rem; }
+.ficha dt { font-weight: 700; }
+.ficha dd { margin: .1rem 0 0; }
+.ficha .acoes { margin-top: 1.5rem; }
+@media (max-width: 980px) {
+  .ficha { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ficha-col:last-child { grid-column: 1 / -1; border-left: 0; border-top: 2px solid var(--tinta); }
+}
+@media (max-width: 640px) {
+  .ficha { grid-template-columns: minmax(0, 1fr); }
+  .ficha-col + .ficha-col { border-left: 0; border-top: 2px solid var(--tinta); }
+}
+
+/* ============ PERGUNTAS ============ */
+.perguntas-grade { display: grid; gap: 1.5rem; max-width: 46rem; }
+.perguntas details { border-top: 1px solid var(--linha); }
+.perguntas details:last-of-type { border-bottom: 1px solid var(--linha); }
+.perguntas summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.5rem; padding: .85rem 0; cursor: pointer; list-style: none; font-weight: 700; font-size: 1.125rem; overflow-wrap: anywhere; }
+.perguntas summary::-webkit-details-marker { display: none; }
+.perguntas summary svg { width: 1.2rem; height: 1.2rem; flex: none; transition: transform 200ms var(--ease-out); }
+.perguntas details[open] summary svg { transform: rotate(45deg); }
+.perguntas details p { padding: 0 0 1.25rem; max-width: 62ch; }
+.perguntas .mais { margin-top: 1.5rem; }
+
+/* ============ RODAPÉ ============ */
+.rodape { padding: clamp(3rem, 6vw, 5rem) var(--margem) calc(clamp(3rem, 6vw, 5rem) + env(safe-area-inset-bottom)); background: var(--marca); }
+.rodape .miolo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: start; }
+.rodape .nome { font-weight: 700; font-stretch: 85%; font-size: clamp(2rem, 1.4rem + 2vw, 3.2rem); letter-spacing: -.035em; line-height: 1; }
+.crc { margin-top: 1.5rem; padding: 1.1rem 1.25rem; border: 2px dashed var(--tinta); display: grid; gap: .15rem; background: var(--papel); }
+.crc strong { font-size: 1.0625rem; }
+.rodape .aviso { font-size: .9375rem; max-width: 52ch; }
+.rodape small { display: block; margin-top: .75rem; font-size: .875rem; }
+.rodape .suave { color: #3d3a2a; }
+@media (max-width: 760px) { .rodape .miolo { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ BARRA FIXA NO CELULAR ============ */
+.barra-wa { position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); z-index: 30; display: none; }
+.barra-wa .botao { width: 100%; min-height: 3.5rem; flex-wrap: wrap; box-shadow: 0 0 0 2px var(--marca), 0 14px 30px -10px rgba(0,0,0,.5); }
+@media (max-width: 760px) {
+  html { scroll-padding-bottom: 6rem; }
+  .barra-wa { display: block; visibility: hidden; transform: translateY(160%); transition: transform 280ms var(--ease-out), visibility 0s 280ms; }
+  .barra-wa.visivel { visibility: visible; transform: none; transition: transform 280ms var(--ease-out), visibility 0s; }
+  .rodape { padding-bottom: 6.5rem; }
+}
+
+@media (min-width: 761px) {
+  .barra-wa { display: block; left: auto; right: 1.5rem; bottom: 1.5rem; visibility: hidden; transform: translateY(160%); transition: transform 280ms var(--ease-out), visibility 0s 280ms; }
+  .barra-wa.visivel { visibility: visible; transform: none; transition: transform 280ms var(--ease-out), visibility 0s; }
+  .barra-wa .botao { width: auto; padding-inline: 1.4em; }
+}
+@media (forced-colors: active) { input:checked + label { outline: 3px solid Highlight; outline-offset: -3px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+@media (forced-colors: active) { .botao, .opcao label { border: 2px solid ButtonText; } }
+</style>
+</head>
+<body>
+<a class="pular" href="#documentos">Pular para a lista de documentos</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.84 9.84 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  <symbol id="i-prumo" viewBox="0 0 16 24"><path d="M8 0v14" stroke="currentColor" stroke-width="2"/><path d="M2 14h12l-6 9z" fill="currentColor"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="cartaz" id="topo">
+  <div class="topo">
+    <a class="marca-nome" href="#topo" rel="home"><svg aria-hidden="true"><use href="#i-prumo"/></svg><span data-dado="nome">Prumo Contabilidade</span></a>
+    <nav class="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#documentos">Documentos</a></li>
+        <li><a href="#horario">Horário</a></li>
+        <li><a href="#onde">Endereço</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="oferta">
+    <h1>Contador para <span class="grifo">pequena empresa</span></h1>
+    <div class="lado">
+      <p id="chamada">MEI, microempresa e EPP. Abrir empresa, contabilidade do mês e folha de pagamento, explicados em palavras simples. Atendimento no escritório ou pelo WhatsApp.</p>
+      <a class="botao" data-wa="conversa" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Marcar uma conversa</a>
+      <p class="selo" data-status>Vendo o horário…</p>
+    </div>
+  </div>
+  <figure><img src="img/mesa.webp" srcset="img/mesa-celular.webp 900w, img/mesa-1200.webp 1200w, img/mesa.webp 2000w" sizes="(max-width: 860px) 100vw, 92vw" width="2000" height="1334" alt="Mesa vista de cima com duas pessoas conferindo notas e fazendo contas na calculadora." fetchpriority="high"></figure>
+</header>
+
+<main>
+  <!-- SERVIÇOS -->
+  <section class="faixa" id="servicos" aria-labelledby="t-serv">
+    <div class="miolo serv-grade">
+      <div class="cabeca">
+        <h2 id="t-serv">O que o escritório faz?</h2>
+        <p class="suave">Do primeiro CNPJ até a empresa com funcionários. Se o seu caso for de outra área, a gente indica quem cuida.</p>
+        <figure><img src="img/reuniao.webp" srcset="img/reuniao-celular.webp 900w, img/reuniao-1200.webp 1200w, img/reuniao.webp 2000w" sizes="(max-width: 860px) 100vw, 36vw" width="2000" height="1334" loading="lazy" alt="Mãos sobre papéis com gráficos, uma calculadora e um tablet durante uma reunião."></figure>
+      </div>
+      <ul class="servicos" id="lista-serv"></ul>
+    </div>
+  </section>
+
+  <!-- DOCUMENTOS -->
+  <section class="faixa cinza" id="documentos" aria-labelledby="t-docs">
+    <div class="miolo">
+      <div class="docs-cabeca">
+        <h2 id="t-docs">Que documentos separar?</h2>
+        <p class="suave">Escolha o tipo de empresa e a lista aparece. Vá marcando o que já juntou. Pode mandar tudo por foto ou PDF no WhatsApp.</p>
+      </div>
+      <div class="docs" id="docs">
+        <div class="escolhas">
+          <fieldset><legend>Sua empresa hoje</legend><div class="opcoes" id="tipos"></div></fieldset>
+          <fieldset><legend>Também vale para você?</legend>
+            <div class="opcoes">
+              <div class="opcao"><input type="checkbox" id="funcionario"><label for="funcionario">Tenho funcionário registrado</label></div>
+              <div class="opcao"><input type="checkbox" id="troca"><label for="troca">Estou trocando de contador</label></div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="resultado">
+          <div class="topo-lista"><h3 id="lista-titulo">Documentos</h3><span class="contagem" id="contagem" aria-live="polite"></span></div>
+          <ul class="lista" id="lista"></ul>
+          <a class="botao" id="wa-docs" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp com esta lista</a>
+          <p class="nota suave" id="nota-docs"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTE -->
+  <section class="faixa" id="porte" aria-labelledby="t-porte">
+    <div class="miolo porte-grade">
+      <div class="cabeca">
+        <h2 id="t-porte">Minha empresa é ME ou EPP?</h2>
+        <p class="suave">Depende do faturamento no ano. Os limites abaixo são da lei, com o link para conferir.</p>
+        <figure><img src="img/calculadora.webp" srcset="img/calculadora-celular.webp 900w, img/calculadora-1200.webp 1200w, img/calculadora.webp 2000w" sizes="(max-width: 860px) 100vw, 38vw" width="2000" height="1322" loading="lazy" alt="Mulher vista de cima, na mesa, fazendo contas numa calculadora ao lado de papéis e do notebook."></figure>
+      </div>
+      <div>
+        <table class="tabela-porte" id="tabela-porte"><caption class="so-leitor">Porte da empresa pelo faturamento anual</caption>
+          <thead><tr><th scope="col">Porte</th><th scope="col">Receita bruta no ano</th></tr></thead><tbody></tbody></table>
+        <p class="fonte suave" id="fonte-porte"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARA QUEM -->
+  <section class="faixa cinza" id="para-quem" aria-labelledby="t-quem">
+    <div class="miolo">
+      <div class="quem-cabeca">
+        <h2 id="t-quem">Atende empresa como a minha?</h2>
+        <p class="suave" id="txt-quem"></p>
+      </div>
+      <div class="quem">
+        <figure><img src="img/comercio.webp" srcset="img/comercio-celular.webp 900w, img/comercio-1200.webp 1200w, img/comercio.webp 2000w" sizes="(max-width: 860px) 100vw, 44vw" width="2000" height="1365" loading="lazy" alt="Atendente de pé atrás do balcão de uma loja de autopeças cheia de prateleiras."><figcaption>Comércio</figcaption></figure>
+        <figure><img src="img/padaria.webp" srcset="img/padaria-celular.webp 900w, img/padaria-1200.webp 1200w, img/padaria.webp 2000w" sizes="(max-width: 860px) 50vw, 28vw" width="2000" height="1334" loading="lazy" alt="Dona de padaria sorrindo de braços cruzados na frente das prateleiras de pão."><figcaption>Alimentação</figcaption></figure>
+        <figure><img src="img/mei.webp" srcset="img/mei-celular.webp 900w, img/mei-1200.webp 1200w, img/mei.webp 2000w" sizes="(max-width: 860px) 50vw, 28vw" width="2000" height="1334" loading="lazy" alt="Mulher sorrindo preparando caixas de encomenda na mesa de casa, com notebook."><figcaption>MEI e venda pela internet</figcaption></figure>
+        <figure><img src="img/papelada.webp" srcset="img/papelada-celular.webp 900w, img/papelada-1200.webp 1200w, img/papelada.webp 2000w" sizes="(max-width: 860px) 50vw, 28vw" width="2000" height="1334" loading="lazy" alt="Pilhas altas de papéis e pastas em cima de uma mesa de escritório."><figcaption>Papelada atrasada</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMO COMEÇA -->
+  <section class="comeca" aria-labelledby="t-comeca">
+    <figure><img src="img/socios.webp" srcset="img/socios-celular.webp 900w, img/socios-1200.webp 1200w, img/socios.webp 2000w" sizes="(max-width: 860px) 100vw, 48vw" width="2000" height="1336" loading="lazy" alt="Dois sócios conversando no balcão de uma cafeteria, olhando um notebook."></figure>
+    <div class="texto">
+      <h2 id="t-comeca">Como começar com o escritório?</h2>
+      <ol class="passos" id="passos"></ol>
+      <a class="botao" data-wa="conversa" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Marcar uma conversa</a>
+    </div>
+  </section>
+
+  <!-- HORÁRIO E ENDEREÇO -->
+  <section class="faixa cinza" id="horario" aria-labelledby="t-horario">
+    <div class="miolo">
+      <div class="ficha-cabeca">
+        <h2 id="t-horario">O escritório está aberto agora?</h2>
+        <p class="estado"><span class="selo" data-status-longo>Vendo o horário…</span></p>
+      </div>
+      <div class="ficha">
+        <div class="ficha-col">
+          <p class="ficha-rotulo">Horário</p>
+          <table class="semana" id="semana"><caption class="so-leitor">Horário de atendimento</caption><tbody></tbody></table>
+          <p class="dica suave" id="dica"></p>
+        </div>
+        <div class="ficha-col" id="onde">
+          <p class="ficha-rotulo">Endereço</p>
+          <h3 class="so-leitor" id="t-onde">Onde fica o escritório?</h3>
+          <address class="endereco" id="endereco"></address>
+          <p class="ref suave" id="referencia"></p>
+          <div class="acoes"><a class="botao contorno" data-wa="onde" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar como chegar</a></div>
+        </div>
+        <div class="ficha-col">
+          <p class="ficha-rotulo">Bom saber</p>
+          <dl id="infos"></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS -->
+  <section class="faixa perguntas" id="perguntas" aria-labelledby="t-perguntas">
+    <div class="miolo perguntas-grade">
+      <h2 id="t-perguntas">Dúvidas de quem tem empresa</h2>
+      <div>
+        <div id="lista-perguntas"></div>
+        <p class="mais"><a class="link-wa" data-wa="pergunta" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar no WhatsApp</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="miolo">
+    <div>
+      <p class="nome" data-dado="nome">Prumo Contabilidade</p>
+      <p class="suave" id="rodape-endereco" style="margin-top:.75rem"></p>
+      <div class="crc" id="crc"><span class="suave">Responsável técnico</span><strong id="crc-nome"></strong><span class="mono" id="crc-num"></span><span class="mono" id="crc-org"></span></div>
+    </div>
+    <div>
+      <p class="aviso suave">Site modelo. A marca Prumo Contabilidade, o endereço, o telefone e os horários são fictícios. As informações gerais desta página não substituem a orientação do contador para o seu caso.</p>
+      <small class="suave">Fotos: Adobe Stock, licença gratuita. Fontes: IBM Plex Sans e IBM Plex Mono (SIL Open Font License).</small>
+    </div>
+  </div>
+</footer>
+
+<aside class="barra-wa" id="barra-wa" aria-label="Atalho para o WhatsApp"><a class="botao" data-wa="conversa" href="https://wa.me/5500900000000" tabindex="-1"><svg aria-hidden="true"><use href="#i-wa"/></svg>Marcar uma conversa</a></aside>
+
+<noscript><p style="padding:1rem;text-align:center">Para ver o horário e a lista de documentos, ative o JavaScript. Ou chame no WhatsApp: <a href="https://wa.me/5500900000000">wa.me/5500900000000</a></p></noscript>
+
+<script>
+/* ======================================================================
+   Página: monta tudo a partir de DADOS (no fim do arquivo).
+   Não precisa mexer aqui para adaptar a um cliente.
+   ====================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  const D = window.DADOS;
+  if (!D) return;
+  /* dados estruturados para o Google: nome, endereço, telefone e horário saem do bloco DADOS */
+  const DIAS_LD = { seg: "Monday", ter: "Tuesday", qua: "Wednesday", qui: "Thursday", sex: "Friday", sab: "Saturday", dom: "Sunday" };
+  const ld = { "@context": "https://schema.org", "@type": "AccountingService", name: D.nome, telephone: "+" + D.whatsapp,
+    address: { "@type": "PostalAddress", streetAddress: D.endereco.rua, addressLocality: D.endereco.cidade, addressCountry: "BR" },
+    openingHoursSpecification: Object.entries(D.horarios).filter(([, h]) => h).map(([d, h]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: DIAS_LD[d], opens: h[0], closes: h[1] })) };
+  const ldTag = document.createElement("script"); ldTag.type = "application/ld+json"; ldTag.textContent = JSON.stringify(ld); document.head.append(ldTag);
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const wa = (msg) => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
+  const NOMES = { dom: "Domingo", seg: "Segunda", ter: "Terça", qua: "Quarta", qui: "Quinta", sex: "Sexta", sab: "Sábado" };
+  const paraMin = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+  const hora = (min) => { const h = Math.floor(min / 60), m = min % 60; return m ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`; };
+
+  /* ---- agora no fuso do escritório (teste: ?agora=2026-12-29T09:30) ---- */
+  function agora() {
+    const t = new URLSearchParams(location.search).get("agora");
+    if (t && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(t)) {
+      const [d, hm] = t.split("T"); const [a, m, dd] = d.split("-").map(Number);
+      return { dia: DIAS[new Date(Date.UTC(a, m - 1, dd)).getUTCDay()], min: paraMin(hm) };
+    }
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: D.fusoHorario, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { dia: { Sun: "dom", Mon: "seg", Tue: "ter", Wed: "qua", Thu: "qui", Fri: "sex", Sat: "sab" }[p.weekday], min: Number(p.hour) * 60 + Number(p.minute) };
+  }
+  const N = agora();
+  const H = (dia) => D.horarios[dia] && D.horarios[dia].map(paraMin);
+  function proximaAbertura() {
+    const i = DIAS.indexOf(N.dia);
+    for (let k = 1; k <= 7; k++) { const d = DIAS[(i + k) % 7]; if (H(d)) return { dia: d, k, abre: H(d)[0] }; }
+    return null;
+  }
+  const quandoTxt = (p) => (p.k === 1 ? "amanhã" : NOMES[p.dia].toLowerCase());
+  function situacao() {
+    const h = H(N.dia);
+    if (h && N.min >= h[0] && N.min < h[1]) {
+      return h[1] - N.min <= 60
+        ? { estado: "fechando", curto: `Aberto, fecha às ${hora(h[1])}`, longo: `Sim, mas fecha às ${hora(h[1])}.` }
+        : { estado: "aberto", curto: `Aberto agora, até ${hora(h[1])}`, longo: `Sim, até as ${hora(h[1])}.` };
+    }
+    if (h && N.min < h[0]) return { estado: "fechado", curto: `Abre hoje às ${hora(h[0])}`, longo: `Ainda não. Abre às ${hora(h[0])}.` };
+    const p = proximaAbertura();
+    return { estado: "fechado", curto: `Fechado. Abre ${quandoTxt(p)} às ${hora(p.abre)}`, longo: `Não. Abre ${quandoTxt(p)} às ${hora(p.abre)}.` };
+  }
+  const S = situacao();
+
+  /* ---- textos ---- */
+  document.title = `${D.nome} · ${D.tipo}`;
+  $$('[data-dado="nome"]').forEach((el) => (el.textContent = D.nome));
+  $$("[data-status]").forEach((el) => { el.textContent = S.curto; el.dataset.estado = S.estado; });
+  $$("[data-status-longo]").forEach((el) => { el.textContent = S.longo; el.dataset.estado = S.estado; });
+  const E = D.endereco;
+
+  $("#lista-serv").innerHTML = D.servicos.map((s) => `<li><h3>${esc(s.nome)}</h3><p class="suave">${esc(s.texto)}</p><a class="link-wa" href="${wa(D.mensagens.servico.replace("{servico}", s.mensagem))}" aria-label="Perguntar sobre ${esc(s.nome.toLowerCase())}"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar</a></li>`).join("");
+
+  /* ---- documentos ---- */
+  const L = D.documentos;
+  $("#tipos").innerHTML = L.tipos.map((t, i) => `<div class="opcao"><input type="radio" name="tipo" id="tipo-${t.id}" value="${t.id}"${i === 0 ? " checked" : ""}><label for="tipo-${t.id}"><span>${esc(t.nome)}${t.detalhe ? `<small>${esc(t.detalhe)}</small>` : ""}</span></label></div>`).join("");
+  const marcados = new Set();
+  let anteriores = new Set();
+  function montar() {
+    const tipo = L.tipos.find((t) => t.id === $('input[name="tipo"]:checked').value);
+    const func = $("#funcionario").checked, troca = $("#troca").checked;
+    const itens = [...tipo.itens, ...(func ? L.funcionario : []), ...(troca && tipo.id !== "abrir" ? L.troca : [])];
+    $("#lista").innerHTML = itens.map((i) => `<li${anteriores.size && !anteriores.has(i.id) ? ' class="novo"' : ""}><input type="checkbox" id="doc-${i.id}" data-id="${i.id}"${marcados.has(i.id) ? " checked" : ""}><label for="doc-${i.id}"><span>${esc(i.texto)}</span>${i.detalhe ? `<small>${esc(i.detalhe)}</small>` : ""}</label></li>`).join("");
+    anteriores = new Set(itens.map((i) => i.id));
+    $("#lista-titulo").textContent = tipo.titulo;
+    $("#troca").disabled = tipo.id === "abrir";
+    const extras = [func ? "Tenho funcionário." : "", troca && tipo.id !== "abrir" ? "Estou trocando de contador." : ""].filter(Boolean).join(" ");
+    msgBase = D.mensagens.documentos.replace("{tipo}", tipo.mensagem).replace("{extras}", extras ? ` ${extras}` : "");
+    $("#nota-docs").textContent = tipo.nota || L.nota;
+    contar();
+  }
+  let msgBase = "";
+  function contar() {
+    const cx = $$("#lista input"), f = cx.filter((c) => c.checked).length;
+    $("#contagem").textContent = f === cx.length ? "Tudo separado" : `${f} de ${cx.length} separados`;
+    /* a mensagem leva o que ainda falta, para o contador já saber */
+    const faltam = cx.filter((c) => !c.checked).map((c) => c.nextElementSibling.querySelector("span").textContent.toLowerCase());
+    const situacao = f === 0 ? D.mensagens.docsNenhum : !faltam.length ? D.mensagens.docsTodos : D.mensagens.docsFaltam.replace("{faltam}", faltam.join("; "));
+    $("#wa-docs").href = wa(msgBase.replace("{situacao}", situacao));
+  }
+  $("#docs").addEventListener("change", (e) => {
+    if (e.target.matches("#lista input")) { e.target.checked ? marcados.add(e.target.dataset.id) : marcados.delete(e.target.dataset.id); contar(); }
+    else montar();
+  });
+  montar();
+
+  /* ---- porte ---- */
+  $("#tabela-porte tbody").innerHTML = D.porte.linhas.map((l) => `<tr><th scope="row">${esc(l.porte)}</th><td>${l.link ? `<a href="${esc(l.link)}" target="_blank" rel="noopener">${esc(l.faixa)}</a>` : esc(l.faixa).replace(/\[(.+?)\]/g, '<span class="valor">$1</span>')}</td></tr>`).join("");
+  $("#fonte-porte").innerHTML = `Fonte: <a href="${esc(D.porte.fonte.link)}" target="_blank" rel="noopener">${esc(D.porte.fonte.nome)}</a>. ${esc(D.porte.fonte.conferido)}`;
+
+  /* ---- para quem, passos ---- */
+  $("#txt-quem").textContent = D.paraQuem;
+  $("#passos").innerHTML = D.comoComeca.map((p) => `<li><div><strong>${esc(p.titulo)}</strong><span>${esc(p.texto)}</span></div></li>`).join("");
+
+  /* ---- horário ---- */
+  $("#semana tbody").innerHTML = DIAS.slice(1).concat("dom").map((d) => {
+    const h = H(d);
+    return `<tr${d === N.dia ? ' class="hoje"' : ""}><th scope="row"><span>${NOMES[d]}${d === N.dia ? " (hoje)" : ""}</span></th><td><span>${h ? `${hora(h[0])} às ${hora(h[1])}` : "Fechado"}</span></td></tr>`;
+  }).join("");
+  $("#dica").textContent = D.dicaHorario;
+
+  /* ---- endereço, perguntas, CRC ---- */
+  $("#endereco").innerHTML = `${esc(E.rua)}<br>${esc(E.bairro)}, ${esc(E.cidade)}`;
+  $("#referencia").textContent = E.referencia;
+  $("#rodape-endereco").textContent = `${E.rua} · ${E.bairro}, ${E.cidade}`;
+  $("#infos").innerHTML = D.infos.map((i) => `<div><dt>${esc(i.titulo)}</dt><dd class="suave">${esc(i.texto)}</dd></div>`).join("");
+  $("#lista-perguntas").innerHTML = D.perguntas.map((q) => `<details><summary>${esc(q.pergunta)}<svg aria-hidden="true"><use href="#i-mais"/></svg></summary><p>${esc(q.resposta)}</p></details>`).join("");
+  const C = D.crc;
+  $("#crc-nome").textContent = C.contador || "[Nome do contador responsável]";
+  $("#crc-num").textContent = `CRC-${C.uf} ${C.numero || "[número do registro]"}`;
+  $("#crc-org").textContent = `Escritório: CRC-${C.uf} ${C.escritorio || "[registro da organização contábil]"}`;
+
+  /* ---- links do WhatsApp ---- */
+  $$("[data-wa]").forEach((a) => { const m = D.mensagens[a.dataset.wa]; if (m) a.href = wa(m); });
+  $$('a[href^="https://wa.me/"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+
+  /* ---- barra fixa: some na abertura, na lista e no rodapé ---- */
+  const bw = $("#barra-wa");
+  if ("IntersectionObserver" in window) {
+    const vis = { abertura: true, docs: false, rodape: false };
+    const upd = () => bw.classList.toggle("visivel", !vis.abertura && !vis.docs && !vis.rodape);
+    const obs = (el, k) => new IntersectionObserver(([e]) => { vis[k] = e.isIntersecting; upd(); }).observe(el);
+    obs($(".cartaz .lado"), "abertura"); obs($("#docs"), "docs"); obs($(".rodape"), "rodape");
+  }
+});
+</script>
+
+<script>
+/* ======================================================================
+   DADOS DO NEGÓCIO: edite só esta parte
+   Tudo na página (nome, serviços, lista de documentos, horários, CRC e
+   mensagens do WhatsApp) sai daqui. Horários "HH:MM"; null = fechado.
+   Regra: valor, prazo ou alíquota legal só com fonte oficial e link.
+   Preencha o CRC do contador e do escritório antes de publicar.
+   ====================================================================== */
+window.DADOS = {
+  nome: "Prumo Contabilidade",
+  tipo: "contador para pequena empresa",
+  whatsapp: "5500900000000",               // só números: 55 + DDD + número
+  fusoHorario: "America/Sao_Paulo",
+
+  crc: { contador: "", numero: "", escritorio: "", uf: "GO" },   // obrigatório: preencha antes de publicar
+
+  endereco: {
+    rua: "Rua dos Ipês, 85, sala 3",
+    bairro: "Setor Campinas",
+    cidade: "Goiânia, GO",
+    referencia: "Sobreloja em cima da farmácia, entrada pela porta lateral."
+  },
+
+  horarios: {
+    seg: ["08:00", "18:00"],
+    ter: ["08:00", "18:00"],
+    qua: ["08:00", "18:00"],
+    qui: ["08:00", "18:00"],
+    sex: ["08:00", "17:00"],
+    sab: null,
+    dom: null
+  },
+  dicaHorario: "Para conversa no escritório, marque antes pelo WhatsApp. Mensagem fora do horário é respondida no dia útil seguinte.",
+
+  servicos: [
+    { nome: "Abrir empresa", texto: "Escolha do tipo de empresa, registro e inscrições. Você acompanha cada etapa.", mensagem: "abrir uma empresa" },
+    { nome: "MEI", texto: "Ajuda com a declaração anual, as guias do mês e a hora de virar microempresa.", mensagem: "o meu MEI" },
+    { nome: "Contabilidade do mês", texto: "Impostos, livros e relatórios da empresa no Simples Nacional ou em outro regime.", mensagem: "contabilidade mensal" },
+    { nome: "Folha de pagamento", texto: "Admissão, salário, férias, 13º e desligamento dos funcionários.", mensagem: "folha de pagamento" },
+    { nome: "Trocar de contador", texto: "A gente pede os arquivos ao escritório anterior e confere o que está pendente.", mensagem: "trocar de contador" },
+    { nome: "Fechar a empresa", texto: "Baixa do CNPJ e das inscrições, com as contas em dia.", mensagem: "fechar a empresa" }
+  ],
+
+  // Lista de documentos. Prática do escritório, não exigência legal: ajuste ao seu caso.
+  documentos: {
+    tipos: [
+      { id: "abrir", nome: "Ainda não tenho empresa", detalhe: "Quero abrir", titulo: "Para abrir a empresa", mensagem: "Quero abrir uma empresa.", nota: "A lista exata muda conforme a cidade e a atividade. Na conversa, a gente confirma o que falta.", itens: [
+        { id: "rg", texto: "RG ou CNH de cada sócio" },
+        { id: "cpf", texto: "CPF de cada sócio" },
+        { id: "end-socio", texto: "Comprovante de endereço de cada sócio" },
+        { id: "local", texto: "Endereço do local da empresa", detalhe: "Conta de luz, IPTU ou contrato de aluguel do imóvel." },
+        { id: "atividade", texto: "O que a empresa vai vender ou fazer", detalhe: "Em palavras simples. A gente encontra o código certo." },
+        { id: "nome", texto: "Duas ou três opções de nome" },
+        { id: "capital", texto: "Quanto cada sócio vai colocar na empresa" }
+      ] },
+      { id: "mei", nome: "MEI", titulo: "Para o MEI", mensagem: "Sou MEI e quero ajuda.", itens: [
+        { id: "ccmei", texto: "Certificado do MEI (CCMEI)", detalhe: "Baixa no Portal do Empreendedor." },
+        { id: "govbr", texto: "Acesso à sua conta gov.br" },
+        { id: "notas-mei", texto: "Notas fiscais emitidas e recebidas no ano" },
+        { id: "extrato-mei", texto: "Extratos da conta usada na empresa" },
+        { id: "das", texto: "Comprovantes das guias pagas", detalhe: "Ou a lista das que ficaram em aberto." }
+      ] },
+      { id: "simples", nome: "Microempresa ou EPP", detalhe: "No Simples Nacional", titulo: "Todo mês, no Simples", mensagem: "Tenho empresa no Simples Nacional.", itens: [
+        { id: "nf-saida", texto: "Notas fiscais de venda ou de serviço" },
+        { id: "nf-entrada", texto: "Notas fiscais de compra" },
+        { id: "extratos", texto: "Extratos de todas as contas da empresa" },
+        { id: "maquininha", texto: "Relatório da maquininha e do Pix" },
+        { id: "despesas", texto: "Contas e despesas pagas", detalhe: "Aluguel, luz, internet, fornecedores." },
+        { id: "contratos", texto: "Contratos novos do mês", detalhe: "Aluguel, empréstimo, compra de equipamento." }
+      ] },
+      { id: "outro", nome: "Outro regime", detalhe: "Lucro Presumido ou Real", titulo: "Todo mês, em outro regime", mensagem: "Minha empresa é do Lucro Presumido ou Real.", itens: [
+        { id: "nf-saida2", texto: "Notas fiscais de venda ou de serviço" },
+        { id: "nf-entrada2", texto: "Notas fiscais de compra" },
+        { id: "extratos2", texto: "Extratos de todas as contas e aplicações" },
+        { id: "despesas2", texto: "Contas e despesas pagas" },
+        { id: "estoque", texto: "Controle de estoque, se tiver" },
+        { id: "emprestimos", texto: "Contratos de empréstimo e financiamento" }
+      ] }
+    ],
+    funcionario: [
+      { id: "ponto", texto: "Folha de ponto do mês", detalhe: "Com horas extras e faltas." },
+      { id: "atestados", texto: "Atestados e afastamentos" },
+      { id: "admissao", texto: "Documentos de quem foi contratado" },
+      { id: "ferias", texto: "Férias marcadas e desligamentos" }
+    ],
+    troca: [
+      { id: "contato-ant", texto: "Contato do contador anterior" },
+      { id: "balanco", texto: "Último balanço e balancetes, se tiver" },
+      { id: "acessos", texto: "Lista dos acessos e certificados digitais da empresa" }
+    ],
+    nota: "Faltou algum papel? Mande o que tiver. A gente avisa o que é urgente."
+  },
+
+  // Porte: só valores conferidos na fonte oficial, com link. [colchetes] mantêm o número numa linha só.
+  porte: {
+    linhas: [
+      { porte: "Microempresa (ME)", faixa: "até [R$ 360.000,00]" },
+      { porte: "Empresa de Pequeno Porte (EPP)", faixa: "acima de [R$ 360.000,00] até [R$ 4.800.000,00]" },
+      { porte: "MEI", faixa: "Tem limite próprio, menor. Confira o valor atual no Portal do Empreendedor", link: "https://www.gov.br/empresas-e-negocios/pt-br/empreendedor" }
+    ],
+    fonte: { nome: "Lei Complementar 123/2006, art. 3º (planalto.gov.br)", link: "https://www.planalto.gov.br/ccivil_03/leis/lcp/lcp123.htm", conferido: "Conferido em dezembro de 2026. Leis mudam: confira antes de decidir." }
+  },
+
+  paraQuem: "Comércio de bairro, alimentação, prestador de serviço, quem vende pela internet e empresa com poucos sócios. E também quem está com a papelada atrasada e não sabe por onde começar.",
+
+  comoComeca: [
+    { titulo: "Conversa sem compromisso", texto: "No escritório ou por vídeo. Você conta como é a empresa hoje." },
+    { titulo: "Proposta por escrito", texto: "Com o que está incluído e o valor do mês." },
+    { titulo: "Documentos e acessos", texto: "Você manda a lista desta página e a gente assume dali." }
+  ],
+
+  infos: [
+    { titulo: "Atendimento", texto: "No escritório, por vídeo ou pelo WhatsApp." },
+    { titulo: "Acessibilidade", texto: "Sobreloja com escada. Se precisar, a conversa é no térreo ou por vídeo." },
+    { titulo: "Documentos", texto: "Recebe foto, PDF ou papel. Devolvemos os originais." }
+  ],
+
+  perguntas: [
+    { pergunta: "Quanto custa?", resposta: "Depende do tipo de empresa, do número de notas e de funcionários. Depois da conversa, você recebe a proposta por escrito." },
+    { pergunta: "Posso mandar os documentos pelo WhatsApp?", resposta: "Pode. Foto legível ou PDF. Se preferir, traga no escritório." },
+    { pergunta: "Atende empresa de outra cidade?", resposta: "Atende. Quase tudo é feito pela internet. Algumas etapas de abertura dependem da prefeitura da sua cidade." },
+    { pergunta: "Sou MEI. Preciso de contador?", resposta: "Nem sempre. Muita coisa do MEI é feita no Portal do Empreendedor. A gente ajuda quando aparece dúvida ou quando a empresa cresce." },
+    { pergunta: "Meus impostos estão atrasados. E agora?", resposta: "Traga o que tiver. Primeiro a gente levanta o que está em aberto, depois mostra as opções." }
+  ],
+
+  // Mensagens prontas do WhatsApp. {servico}, {tipo}, {extras}, {situacao} e {faltam} são trocados automaticamente.
+  mensagens: {
+    conversa: "Oi! Quero marcar uma conversa sobre a contabilidade da minha empresa.",
+    servico: "Oi! Quero saber sobre {servico}.",
+    documentos: "Oi! {tipo}{extras} {situacao} Podemos conversar?",
+    docsNenhum: "Vi a lista de documentos do site e ainda vou separar.",
+    docsTodos: "Já tenho todos os documentos da lista do site.",
+    docsFaltam: "Da lista do site, ainda não tenho: {faltam}.",
+    onde: "Oi! Como faço para chegar aí? Vou sair do bairro:",
+    pergunta: "Oi! Tenho uma dúvida:"
+  }
+};
+</script>
+</body>
+</html>

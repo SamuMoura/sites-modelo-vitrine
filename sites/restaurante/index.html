@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Panela de Ferro · restaurante</title>
+<meta name="description" content="Almoço caseiro com prato do dia de segunda a sábado. Veja o prato de hoje e da semana, o preço do prato e da marmita, e peça pelo WhatsApp.">
+<meta name="theme-color" content="#173b2c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23173b2c'/%3E%3Cpath d='M6 14h20v4a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z' fill='%23f2b51c'/%3E%3Cpath d='M3 15h3M26 15h3' stroke='%23f2b51c' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Panela de Ferro · restaurante">
+<meta property="og:description" content="Prato do dia de segunda a sábado. Veja o cardápio da semana e peça a marmita pelo WhatsApp.">
+<meta property="og:image" content="img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/big-shoulders.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/public-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ============ CORES E MEDIDAS ============ */
+:root {
+  --azulejo: #f2f4f0;        /* fundo claro */
+  --azulejo-2: #dfe4dc;      /* linhas e bordas */
+  --branco: #ffffff;
+  --quadro: #173b2c;         /* verde do quadro: blocos escuros e texto */
+  --quadro-2: #22503d;
+  --gema: #f2b51c;           /* amarelo: preço e destaque sobre o verde */
+  --gema-texto: #8a5f00;     /* amarelo legível sobre fundo claro */
+  --tomate: #c8382a;         /* botões */
+  --tomate-escuro: #a52a1e;
+  --tinta: #14261d;          /* texto sobre claro */
+  --texto-suave: #4b5c52;
+  --texto-suave-escuro: #b9cbbf;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --margem: clamp(1.25rem, 4.5vw, 4.5rem);
+  --largura: 78rem;
+  --raio: 8px;
+}
+
+@font-face { font-family: "Big Shoulders Display"; src: url("fonts/big-shoulders.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/public-sans.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body {
+  margin: 0; background: var(--azulejo); color: var(--tinta);
+  font-family: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-family: "Big Shoulders Display", ui-sans-serif, system-ui, sans-serif; font-weight: 800; line-height: .95; letter-spacing: .005em; text-wrap: balance; overflow-wrap: break-word; }
+h2 { font-size: clamp(2.6rem, 1.6rem + 4.2vw, 5.6rem); }
+h3 { font-size: clamp(1.7rem, 1.4rem + 1vw, 2.3rem); line-height: 1; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+::selection { background: var(--gema); color: var(--quadro); }
+:focus-visible { outline: 3px solid var(--tomate); outline-offset: 3px; border-radius: 4px; }
+.quadro :focus-visible, .topo :focus-visible, .painel :focus-visible { outline-color: var(--gema); }
+.num { font-variant-numeric: tabular-nums; }
+.suave { color: var(--texto-suave); }
+.quadro { background: var(--quadro); color: var(--azulejo); }
+.quadro .suave { color: var(--texto-suave-escuro); }
+.faixa { padding: clamp(4rem, 9vw, 8rem) var(--margem); }
+.miolo { max-width: var(--largura); margin: 0 auto; }
+.pular { position: absolute; left: .75rem; top: -4rem; z-index: 100; padding: .75rem 1rem; background: var(--gema); color: var(--quadro); font-weight: 700; border-radius: 6px; }
+.pular:focus { top: .75rem; }
+.so-leitor { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.preco { font-family: "Big Shoulders Display", sans-serif; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+/* borda de azulejo xadrez */
+.azulejos { height: 18px; background: conic-gradient(var(--quadro) 25%, var(--azulejo) 0 50%, var(--quadro) 0 75%, var(--azulejo) 0) 0 0 / 18px 18px; }
+
+/* ============ BOTÕES ============ */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em; max-width: 100%;
+  min-height: 3.25rem; padding: .8em 1.4em; border: 0; border-radius: 6px; text-align: center;
+  background: var(--tomate); color: #fff;
+  font: inherit; font-weight: 800; font-size: 1.0625rem; line-height: 1.15; text-decoration: none; cursor: pointer;
+  box-shadow: 0 3px 0 var(--tomate-escuro);
+  transition: transform 160ms var(--ease-out), background-color 200ms ease, box-shadow 160ms var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.botao svg { width: 1.25em; height: 1.25em; flex: none; }
+.botao:active { transform: translateY(2px) scale(.98); box-shadow: 0 1px 0 var(--tomate-escuro); }
+@media (hover: hover) and (pointer: fine) { .botao:hover { background: #d4402f; } }
+.botao.contorno { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+.botao.contorno:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .botao.contorno:hover { background: rgba(20,38,29,.06); } }
+.link-wa { display: inline-flex; align-items: center; gap: .45em; min-height: 44px; font-weight: 800; color: var(--tomate); text-decoration: underline; text-decoration-thickness: 2px; }
+.link-wa svg { width: 1.1em; height: 1.1em; flex: none; }
+.quadro .link-wa { color: var(--gema); }
+
+/* ============ SELO ============ */
+.selo { display: inline-flex; align-items: center; gap: .5em; font-weight: 700; font-size: .9375rem; line-height: 1.25; }
+.selo::before { content: ""; width: .75em; height: .75em; border-radius: 50%; background: #8a958e; flex: none; }
+.selo[data-estado="aberto"]::before { background: #3fbf72; box-shadow: 0 0 0 3px rgba(63,191,114,.25); }
+.selo[data-estado="fechando"]::before { background: var(--gema); }
+.selo[data-estado="fechado"]::before { background: var(--tomate); }
+
+/* ============ ABERTURA: a placa de hoje ============ */
+.topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem var(--margem); background: var(--quadro); color: var(--azulejo); position: relative; flex-wrap: wrap; }
+.marca { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.2rem); letter-spacing: .02em; line-height: 1; text-decoration: none; white-space: nowrap; }
+.marca svg { width: 1.2em; height: 1.2em; color: var(--gema); }
+.menu ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 0 1.4rem; }
+.menu a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+.botao-menu { display: none; }
+
+.placa { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); background: var(--quadro); color: var(--azulejo); }
+.placa .texto { padding: clamp(2rem, 4vw, 3.5rem) var(--margem) clamp(2rem, 4vw, 3.5rem); display: flex; flex-direction: column; gap: 1.25rem; justify-content: center; }
+.placa .hoje-tem { display: inline; margin-right: .1em; font-family: "Big Shoulders Display", sans-serif; font-weight: 700; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); color: var(--texto-suave-escuro); line-height: 1; }
+.placa h1 { font-size: clamp(3.2rem, 1.4rem + 6vw, 8rem); color: var(--gema); line-height: .88; font-weight: 900; }
+.placa .descricao { max-width: 36ch; color: var(--texto-suave-escuro); }
+.placa .valores { display: flex; flex-wrap: wrap; gap: .5rem 2rem; align-items: baseline; }
+.placa .valores div { display: grid; }
+.placa .valores span { font-size: .875rem; color: var(--texto-suave-escuro); }
+.placa .valores .preco { font-size: clamp(2.2rem, 1.8rem + 1.4vw, 3.2rem); color: var(--azulejo); }
+.placa .acoes { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; }
+.placa figure { margin: 0; position: relative; min-height: 22rem; }
+.placa figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+
+@media (max-width: 640px) {
+  .placa { grid-template-columns: minmax(0, 1fr); }
+  .placa figure { min-height: 0; order: -1; }
+  .placa figure img { position: static; aspect-ratio: 4 / 3; }
+}
+@media (max-width: 760px) {
+  .menu ul { display: none; }
+  .botao-menu {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; border: 0; border-radius: 6px;
+    background: var(--gema); color: var(--quadro); font: inherit; font-weight: 800; cursor: pointer;
+    transition: transform 160ms var(--ease-out);
+  }
+  .botao-menu:active { transform: scale(.97); }
+  .menu { position: relative; }
+  .menu.aberto ul {
+    display: grid; position: absolute; right: 0; top: calc(100% + .5rem); z-index: 40; gap: 0;
+    width: min(17rem, calc(100vw - 2 * var(--margem))); padding: .5rem; border-radius: 10px;
+    background: var(--branco); color: var(--tinta); box-shadow: 0 24px 40px -14px rgba(0,0,0,.45);
+    transform-origin: top right; animation: menu-entra 200ms var(--ease-out);
+  }
+  .menu.aberto ul a { min-height: 48px; padding: .4rem .9rem; border-radius: 6px; font-size: 1.125rem; }
+  .menu.aberto ul a:hover { background: var(--azulejo); text-decoration: none; }
+}
+@media (max-width: 420px) {
+  .marca { white-space: normal; }
+  .marca span { min-width: 0; overflow-wrap: anywhere; }
+}
+@keyframes menu-entra { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+
+/* ============ SEMANA (abas) ============ */
+.semana-cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
+.semana-cabeca p { max-width: 38ch; }
+.abas { display: flex; gap: .4rem; margin-top: 2.5rem; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.abas::-webkit-scrollbar { display: none; }
+@media (max-width: 640px) { .abas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); overflow: visible; } .abas button { min-width: 0; border-radius: 6px; } .painel { margin-top: .4rem; border-radius: var(--raio); } }
+.abas button {
+  flex: 1 0 auto; min-height: 48px; min-width: 5.5rem; padding: .5rem 1rem; border: 0; border-radius: 6px 6px 0 0; cursor: pointer;
+  background: var(--azulejo-2); color: var(--tinta); font: inherit; font-weight: 700; text-align: left;
+  display: grid; gap: 0; line-height: 1.15; transition: background-color 160ms ease;
+}
+.abas button small { font-weight: 500; font-size: .8125rem; color: var(--texto-suave); }
+.abas button[aria-selected="true"] { background: var(--quadro); color: var(--azulejo); }
+.abas button[aria-selected="true"] small { color: var(--gema); }
+@media (hover: hover) and (pointer: fine) { .abas button[aria-selected="false"]:hover { background: #d2d9cf; } }
+.painel { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); background: var(--quadro); color: var(--azulejo); border-radius: 0 0 var(--raio) var(--raio); overflow: hidden; }
+.painel figure { margin: 0; position: relative; min-height: 26rem; }
+.painel figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 240ms ease; }
+.painel .info { padding: clamp(1.5rem, 3vw, 2.5rem); display: flex; flex-direction: column; gap: 1rem; }
+.painel h3 { font-size: clamp(2.4rem, 1.8rem + 2vw, 3.6rem); color: var(--gema); }
+.painel .acomp { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; }
+.painel .acomp li { padding: .25rem .7rem; border-radius: 999px; background: rgba(242,244,240,.1); font-size: .875rem; }
+.tamanhos { border: 0; margin: .5rem 0 0; padding: 0; }
+.tamanhos legend { padding: 0; margin-bottom: .5rem; font-weight: 700; }
+.tamanhos div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.tamanhos span { position: relative; }
+.tamanhos input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; width: 100%; height: 100%; }
+.tamanhos label { display: grid; gap: .1rem; min-height: 56px; padding: .45rem .7rem; border-radius: 6px; cursor: pointer; box-shadow: inset 0 0 0 1.5px rgba(242,244,240,.3); line-height: 1.15; transition: background-color 160ms ease; }
+.tamanhos label .preco { font-size: 1.5rem; }
+.tamanhos label small { font-size: .8125rem; color: var(--texto-suave-escuro); }
+.tamanhos input:checked + label { background: var(--gema); color: var(--quadro); box-shadow: none; }
+.tamanhos input:checked + label small { color: var(--quadro); }
+.tamanhos input:focus-visible + label { outline: 3px solid var(--gema); outline-offset: 2px; }
+.qtd { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.qtd span { font-weight: 700; }
+.qtd .passo { display: inline-flex; align-items: center; border-radius: 6px; box-shadow: inset 0 0 0 1.5px rgba(242,244,240,.3); }
+.qtd button { width: 48px; height: 48px; border: 0; background: transparent; color: inherit; font: inherit; font-size: 1.5rem; font-weight: 700; cursor: pointer; border-radius: 6px; transition: transform 120ms var(--ease-out); }
+.qtd button:active { transform: scale(.9); }
+.qtd button[aria-disabled="true"] { opacity: .35; cursor: default; }
+.qtd output { min-width: 2.5ch; text-align: center; font-family: "Big Shoulders Display", sans-serif; font-weight: 800; font-size: 1.6rem; }
+.total-pedido { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; padding-top: 1rem; border-top: 1px solid rgba(242,244,240,.18); margin-top: auto; }
+.total-pedido .preco { font-size: clamp(2.2rem, 1.8rem + 1.4vw, 3rem); color: var(--gema); }
+.painel .nota { font-size: .875rem; }
+.painel .suave { color: var(--texto-suave-escuro); }
+@media (max-width: 860px) {
+  .painel { grid-template-columns: minmax(0, 1fr); }
+  .painel figure { min-height: 0; }
+  .painel figure img { position: static; aspect-ratio: 4 / 3; }
+}
+
+/* ============ O QUE VEM NO PRATO ============ */
+.prato-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.prato-grade > div > p { margin-top: 1.25rem; max-width: 40ch; }
+.base { margin: 2rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem; }
+.base li { padding: .45rem 1rem; border-radius: 999px; background: var(--branco); box-shadow: inset 0 0 0 1px var(--azulejo-2); font-weight: 600; }
+.tabela-tam { width: 100%; border-collapse: collapse; table-layout: fixed; overflow-wrap: break-word; }
+@media (max-width: 420px) { .tabela-tam th, .tabela-tam td { padding: .8rem .35rem; } .tabela-tam tbody th { font-size: 1.3rem; } .tabela-tam td.preco { font-size: 1.4rem; } }
+.tabela-tam caption { text-align: left; font-weight: 700; padding-bottom: .75rem; }
+.tabela-tam th, .tabela-tam td { padding: 1rem .75rem; text-align: left; border-bottom: 1px solid var(--azulejo-2); vertical-align: baseline; }
+.tabela-tam thead th { font-size: .875rem; color: var(--texto-suave); font-weight: 600; border-bottom: 2px solid var(--quadro); }
+.tabela-tam tbody th { font-family: "Big Shoulders Display", sans-serif; font-weight: 800; font-size: 1.6rem; line-height: 1; }
+.tabela-tam td.preco { font-size: 1.8rem; text-align: right; color: var(--quadro); }
+.tabela-tam thead th:last-child { text-align: right; }
+.prato-grade .obs { margin-top: 1rem; font-size: .9375rem; }
+@media (max-width: 860px) { .prato-grade { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ TODO DIA ============ */
+.todo-dia { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); background: var(--branco); }
+.todo-dia figure { margin: 0; }
+.todo-dia figure img { width: 100%; height: 100%; object-fit: cover; min-height: 22rem; }
+.todo-dia .texto { padding: clamp(3rem, 6vw, 5rem) var(--margem); align-self: center; }
+.fixos { margin: 1.75rem 0 0; padding: 0; list-style: none; }
+.fixos li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; padding: 1rem 0; border-top: 1px solid var(--azulejo-2); }
+.fixos strong { font-size: 1.125rem; }
+.fixos .preco { font-size: 1.7rem; color: var(--quadro); }
+.fixos small { grid-column: 1 / -1; color: var(--texto-suave); font-size: .9375rem; }
+@media (max-width: 860px) { .todo-dia { grid-template-columns: minmax(0, 1fr); } .todo-dia figure img { aspect-ratio: 16 / 10; min-height: 0; } }
+
+/* ============ MARMITA: como pedir ============ */
+.pedir-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(2rem, 5vw, 5rem); }
+.passos { margin: 0; padding: 0; list-style: none; counter-reset: p; display: grid; gap: 0; }
+.passos li { counter-increment: p; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; padding: 1.25rem 0; border-top: 1px solid rgba(242,244,240,.18); }
+.passos li::before { content: counter(p); font-family: "Big Shoulders Display", sans-serif; font-weight: 900; font-size: 3rem; line-height: .8; color: var(--gema); }
+.passos strong { display: block; font-size: 1.125rem; }
+.entrega { margin-top: 2rem; padding: 1.25rem 1.4rem; border-radius: var(--raio); background: var(--quadro-2); }
+.entrega dl { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .5rem 1.25rem; }
+.entrega dt { font-weight: 700; }
+.entrega dd { margin: 0; }
+@media (max-width: 860px) { .pedir-grade { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 420px) { .entrega dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .entrega dd { margin-bottom: .6rem; } }
+
+/* ============ COZINHA ============ */
+.cozinha { position: relative; color: #fff; background: var(--quadro); }
+.cozinha img { width: 100%; height: clamp(24rem, 60vw, 40rem); object-fit: cover; }
+.cozinha::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,24,18,.86) 0%, rgba(10,24,18,.55) 45%, rgba(10,24,18,0) 75%); }
+.cozinha .texto { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; padding: 0 var(--margem); max-width: 40rem; }
+.cozinha h2 { color: #fff; }
+.cozinha p { margin-top: 1.25rem; color: #e4ece6; max-width: 38ch; }
+@media (max-width: 760px) {
+  .cozinha img { height: auto; aspect-ratio: 4 / 3; }
+  .cozinha::after { display: none; }
+  .cozinha .texto { position: static; background: var(--quadro); padding: 2.5rem var(--margem) 3rem; max-width: none; }
+}
+
+/* ============ HORÁRIO: lousa dentro de "Como pedir" ============ */
+.lousa { align-self: start; padding: clamp(1.5rem, 3vw, 2.25rem); border-radius: 6px; background: var(--quadro-2); box-shadow: inset 0 0 0 6px #5b4a36, inset 0 0 0 7px rgba(0,0,0,.35), 0 20px 40px -24px rgba(0,0,0,.6); }
+.lousa-titulo { font-size: clamp(2rem, 1.6rem + 1.6vw, 3.2rem); }
+.lousa .estado { margin-top: .75rem; font-family: "Big Shoulders Display", sans-serif; font-weight: 800; font-size: clamp(1.5rem, 1.25rem + 1vw, 2.2rem); line-height: 1; color: var(--gema); }
+.lousa .estado .selo { font: inherit; }
+.lousa .estado .selo::before { width: .38em; height: .38em; }
+.semana-lousa { margin: 1.5rem 0 0; padding: 0; list-style: none; display: grid; }
+.semana-lousa li { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .45rem .6rem; border-bottom: 1px dashed rgba(242,244,240,.22); font-family: "Big Shoulders Display", sans-serif; font-weight: 700; font-size: clamp(1.35rem, 1.15rem + .6vw, 1.7rem); letter-spacing: .02em; }
+.semana-lousa li > span:first-child { text-transform: uppercase; }
+.semana-lousa .fechado { color: var(--texto-suave-escuro); }
+.semana-lousa .hoje { background: var(--gema); color: var(--quadro); border-color: transparent; border-radius: 4px; font-weight: 900; }
+.lousa .dica { margin-top: 1.25rem; color: var(--texto-suave-escuro); max-width: 40ch; }
+.pedir-grade .entrega { margin-top: 1.5rem; }
+.pedir-grade .passos { margin-top: 1.5rem; }
+
+/* ============ ONDE FICA ============ */
+.onde-grade { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.endereco { font-style: normal; margin-top: 1.5rem; font-family: "Big Shoulders Display", sans-serif; font-weight: 800; font-size: clamp(2.2rem, 1.6rem + 2.2vw, 3.6rem); line-height: .98; }
+.onde-grade .ref { margin-top: 1rem; max-width: 42ch; }
+.onde-grade dl { margin: 0; display: grid; gap: 1.25rem; }
+.onde-grade dt { font-weight: 700; }
+.onde-grade dd { margin: .15rem 0 0; }
+.onde-grade .acoes { margin-top: 2rem; }
+@media (max-width: 860px) { .onde-grade { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ PERGUNTAS ============ */
+.perguntas-grade { display: grid; gap: 1.5rem; max-width: 46rem; }
+.perguntas details { border-top: 1px solid var(--azulejo-2); }
+.perguntas details:last-of-type { border-bottom: 1px solid var(--azulejo-2); }
+.perguntas summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.5rem; padding: .85rem 0; cursor: pointer; list-style: none; font-weight: 700; font-size: 1.125rem; overflow-wrap: anywhere; }
+.perguntas summary::-webkit-details-marker { display: none; }
+.perguntas summary svg { width: 1.2rem; height: 1.2rem; flex: none; color: var(--tomate); transition: transform 200ms var(--ease-out); }
+.perguntas details[open] summary svg { transform: rotate(45deg); }
+.perguntas details p { padding: 0 0 1.25rem; max-width: 62ch; }
+.perguntas .mais { margin-top: 1.5rem; }
+
+/* ============ RODAPÉ ============ */
+.rodape { padding: clamp(3rem, 6vw, 5rem) var(--margem) calc(clamp(3rem, 6vw, 5rem) + env(safe-area-inset-bottom)); }
+.rodape .miolo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+.rodape .marca { font-size: clamp(2.6rem, 1.8rem + 3vw, 4.6rem); white-space: normal; }
+.rodape .aviso { font-size: .9375rem; max-width: 52ch; }
+.rodape small { display: block; margin-top: .6rem; font-size: .875rem; }
+@media (max-width: 760px) { .rodape .miolo { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ BARRA FIXA NO CELULAR ============ */
+.barra-wa { position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); z-index: 30; display: none; }
+.barra-wa .botao { width: 100%; min-height: 3.5rem; flex-wrap: wrap; box-shadow: 0 3px 0 var(--tomate-escuro), 0 14px 30px -10px rgba(0,0,0,.5); }
+@media (max-width: 760px) {
+  html { scroll-padding-bottom: 6rem; }
+  .barra-wa { display: block; visibility: hidden; transform: translateY(160%); transition: transform 280ms var(--ease-out), visibility 0s 280ms; }
+  .barra-wa.visivel { visibility: visible; transform: none; transition: transform 280ms var(--ease-out), visibility 0s; }
+  .rodape { padding-bottom: 6.5rem; }
+}
+
+/* telas bem estreitas e texto ampliado */
+@media (max-width: 420px) { .abas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .abas button { overflow-wrap: anywhere; } .tamanhos div { grid-template-columns: minmax(0, 1fr); } .fixos li { grid-template-columns: minmax(0, 1fr); } .fixos strong { overflow-wrap: anywhere; } .passos li { grid-template-columns: minmax(0, 1fr); gap: .4rem; } .passos li > div { min-width: 0; } }
+@media (min-width: 761px) {
+  .barra-wa { display: block; left: auto; right: 1.5rem; bottom: 1.5rem; visibility: hidden; transform: translateY(160%); transition: transform 280ms var(--ease-out), visibility 0s 280ms; }
+  .barra-wa.visivel { visibility: visible; transform: none; transition: transform 280ms var(--ease-out), visibility 0s; }
+  .barra-wa .botao { width: auto; padding-inline: 1.4em; }
+}
+@media (forced-colors: active) { input:checked + label { outline: 3px solid Highlight; outline-offset: -3px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+@media (forced-colors: active) { .botao, .abas button, .tamanhos label { border: 2px solid ButtonText; } }
+</style>
+</head>
+<body>
+<a class="pular" href="#semana-cardapio">Pular para o cardápio da semana</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.84 9.84 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  <symbol id="i-panela" viewBox="0 0 32 32"><path d="M6 13h20v5a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z" fill="currentColor"/><path d="M2 14h4M26 14h4M13 9c0-2 2-2 2-4M18 9c0-2 2-2 2-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</svg>
+
+<header>
+  <div class="topo">
+    <a class="marca" href="#topo" rel="home" id="topo"><svg aria-hidden="true"><use href="#i-panela"/></svg><span data-dado="nome">Panela de Ferro</span></a>
+    <nav class="menu" aria-label="Principal" id="menu">
+      <button class="botao-menu" type="button" aria-expanded="false" aria-controls="menu-lista">Menu</button>
+      <ul id="menu-lista">
+        <li><a href="#semana-cardapio">Cardápio da semana</a></li>
+        <li><a href="#precos">Preços</a></li>
+        <li><a href="#marmita">Marmita</a></li>
+        <li><a href="#horario">Horário</a></li>
+        <li><a href="#onde">Endereço</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="placa">
+    <div class="texto">
+      <h1><span class="hoje-tem" id="hoje-tem">Hoje tem</span> <span id="hoje-prato">prato do dia</span></h1>
+      <p class="descricao" id="hoje-desc"></p>
+      <div class="valores" id="hoje-valores"></div>
+      <div class="acoes">
+        <a class="botao" id="wa-hoje" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir marmita</a>
+        <p class="selo" data-status>Vendo o horário…</p>
+      </div>
+    </div>
+    <figure><img id="hoje-foto" sizes="(max-width: 900px) 100vw, 54vw" width="2000" height="1335" alt="" fetchpriority="high"></figure>
+  </div>
+</header>
+<div class="azulejos" aria-hidden="true"></div>
+
+<main>
+  <!-- SEMANA -->
+  <section class="faixa" id="semana-cardapio" aria-labelledby="t-semana">
+    <div class="miolo">
+      <div class="semana-cabeca">
+        <h2 id="t-semana">Qual é o prato de cada dia?</h2>
+        <p class="suave">O prato muda todo dia e repete toda semana. Escolha o dia, o tamanho e quantas marmitas. O pedido vai pronto no WhatsApp.</p>
+      </div>
+      <div class="abas" role="tablist" aria-label="Dias da semana" id="abas"></div>
+      <div class="painel" role="tabpanel" id="painel" aria-labelledby="">
+        <figure><img id="painel-foto" width="2000" height="1335" loading="lazy" alt=""></figure>
+        <div class="info">
+          <h3 id="painel-prato"></h3>
+          <p class="suave" id="painel-desc"></p>
+          <ul class="acomp" id="painel-acomp" aria-label="Acompanhamentos"></ul>
+          <fieldset class="tamanhos"><legend>Tamanho</legend><div id="tamanhos"></div></fieldset>
+          <div class="qtd"><span id="qtd-rotulo">Quantidade</span>
+            <div class="passo" role="group" aria-labelledby="qtd-rotulo">
+              <button type="button" id="menos" aria-label="Diminuir">−</button>
+              <output id="qtd" aria-live="polite">1</output>
+              <button type="button" id="mais" aria-label="Aumentar">+</button>
+            </div>
+          </div>
+          <div class="total-pedido"><span>Total</span><span class="preco" id="total">R$ 0</span></div>
+          <a class="botao" id="wa-pedido" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Pedir no WhatsApp</a>
+          <p class="nota suave" id="painel-nota"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- O QUE VEM NO PRATO -->
+  <section class="faixa" id="precos" aria-labelledby="t-precos" style="padding-top:0">
+    <div class="miolo prato-grade">
+      <div>
+        <h2 id="t-precos">Quanto custa o prato?</h2>
+        <p class="suave">Todo prato do dia vem com a base da casa. Para comer aqui, é servido no prato. Para levar, vai na marmita de alumínio.</p>
+        <ul class="base" id="base" aria-label="Vem em todo prato"></ul>
+      </div>
+      <div>
+        <table class="tabela-tam" id="tabela-tam">
+          <caption class="so-leitor">Tamanhos e preços</caption>
+          <thead><tr><th scope="col">Tamanho</th><th scope="col">Serve</th><th scope="col">Preço</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="obs suave" id="obs-precos"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODO DIA -->
+  <section class="todo-dia" id="todo-dia" aria-labelledby="t-todo-dia">
+    <figure><img src="img/strogonoff.webp" srcset="img/strogonoff-celular.webp 900w, img/strogonoff-1200.webp 1200w, img/strogonoff.webp 2000w" sizes="(max-width: 860px) 100vw, 52vw" width="2000" height="1333" loading="lazy" alt="Strogonoff de frango com arroz branco e batata palha num prato branco."></figure>
+    <div class="texto">
+      <h2 id="t-todo-dia">Não quer o prato do dia?</h2>
+      <p class="suave" style="margin-top:1.25rem">Esses saem todo dia, no mesmo preço do prato.</p>
+      <ul class="fixos" id="fixos"></ul>
+    </div>
+  </section>
+
+  <!-- MARMITA -->
+  <section class="faixa quadro" id="marmita" aria-labelledby="t-marmita">
+    <div class="miolo pedir-grade">
+      <div>
+        <h2 id="t-marmita">Como pedir marmita?</h2>
+        <ol class="passos" id="passos"></ol>
+        <div class="entrega"><dl id="entrega"></dl></div>
+      </div>
+      <div class="lousa" id="horario">
+        <h2 class="lousa-titulo" id="t-horario">Está servindo agora?</h2>
+        <p class="estado"><span class="selo" data-status-longo>Vendo o horário…</span></p>
+        <ol class="semana-lousa" id="semana" aria-label="Horário do almoço"></ol>
+        <p class="dica" id="dica"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- COZINHA -->
+  <section class="cozinha" aria-labelledby="t-cozinha">
+    <img src="img/cozinha.webp" srcset="img/cozinha-celular.webp 900w, img/cozinha-1200.webp 1200w, img/cozinha.webp 2000w" sizes="100vw" width="2000" height="1333" loading="lazy" alt="Fogão industrial da cozinha com panelões, frigideiras e chapa em uso.">
+    <div class="texto">
+      <h2 id="t-cozinha">É feito no dia?</h2>
+      <p id="txt-cozinha"></p>
+    </div>
+  </section>
+
+  <!-- ONDE FICA -->
+  <section class="faixa" id="onde" aria-labelledby="t-onde">
+    <div class="miolo onde-grade">
+      <div>
+        <h2 id="t-onde">Onde fica</h2>
+        <address class="endereco" id="endereco">Rua do Mercado, 44</address>
+        <p class="ref suave" id="referencia"></p>
+        <div class="acoes"><a class="botao contorno" data-wa="onde" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar como chegar</a></div>
+      </div>
+      <dl id="infos"></dl>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS -->
+  <section class="faixa perguntas" id="perguntas" aria-labelledby="t-perguntas" style="padding-top:0">
+    <div class="miolo perguntas-grade">
+      <h2 id="t-perguntas">Mais alguma dúvida?</h2>
+      <div>
+        <div id="lista-perguntas"></div>
+        <p class="mais"><a class="link-wa" data-wa="pergunta" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar no WhatsApp</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="azulejos" aria-hidden="true"></div>
+<footer class="rodape quadro">
+  <div class="miolo">
+    <div>
+      <a class="marca" href="#topo"><svg aria-hidden="true"><use href="#i-panela"/></svg><span data-dado="nome">Panela de Ferro</span></a>
+      <p class="suave" id="rodape-endereco" style="margin-top:1rem"></p>
+    </div>
+    <div>
+      <p class="aviso suave">Site modelo. A marca Panela de Ferro, o endereço, o telefone, os horários e os preços são fictícios.</p>
+      <small class="suave">Fotos: Adobe Stock, licença gratuita. Fontes: Big Shoulders Display e Public Sans (SIL Open Font License).</small>
+    </div>
+  </div>
+</footer>
+
+<aside class="barra-wa" id="barra-wa" aria-label="Atalho para o WhatsApp"><a class="botao" id="wa-barra" href="https://wa.me/5500900000000" tabindex="-1"><svg aria-hidden="true"><use href="#i-wa"/></svg><span id="barra-texto">Pedir marmita</span></a></aside>
+
+<noscript><p style="padding:1rem;text-align:center">Para ver o prato do dia, ative o JavaScript. Ou chame no WhatsApp: <a href="https://wa.me/5500900000000">wa.me/5500900000000</a></p></noscript>
+
+<script>
+/* ======================================================================
+   Página: monta tudo a partir de DADOS (no fim do arquivo).
+   Não precisa mexer aqui para adaptar a um cliente.
+   ====================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  const D = window.DADOS;
+  if (!D) return;
+  /* dados estruturados para o Google: nome, endereço, telefone e horário saem do bloco DADOS */
+  const DIAS_LD = { seg: "Monday", ter: "Tuesday", qua: "Wednesday", qui: "Thursday", sex: "Friday", sab: "Saturday", dom: "Sunday" };
+  const ld = { "@context": "https://schema.org", "@type": "Restaurant", name: D.nome, telephone: "+" + D.whatsapp,
+    address: { "@type": "PostalAddress", streetAddress: D.endereco.rua, addressLocality: D.endereco.cidade, addressCountry: "BR" },
+    openingHoursSpecification: Object.entries(D.horarios).filter(([, h]) => h).map(([d, h]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: DIAS_LD[d], opens: h[0], closes: h[1] })) };
+  const ldTag = document.createElement("script"); ldTag.type = "application/ld+json"; ldTag.textContent = JSON.stringify(ld); document.head.append(ldTag);
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reais = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: v % 1 ? 2 : 0 });
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const wa = (msg) => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
+  const NOMES = { dom: "Domingo", seg: "Segunda", ter: "Terça", qua: "Quarta", qui: "Quinta", sex: "Sexta", sab: "Sábado" };
+  const CURTO = { seg: "Seg", ter: "Ter", qua: "Qua", qui: "Qui", sex: "Sex", sab: "Sáb" };
+  const paraMin = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+  const hora = (min) => { const h = Math.floor(min / 60), m = min % 60; return m ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`; };
+
+  /* ---- agora no fuso do negócio (teste: ?agora=2026-12-29T12:40) ---- */
+  function agora() {
+    const t = new URLSearchParams(location.search).get("agora");
+    if (t && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(t)) {
+      const [d, hm] = t.split("T"); const [a, m, dd] = d.split("-").map(Number);
+      return { dia: DIAS[new Date(Date.UTC(a, m - 1, dd)).getUTCDay()], min: paraMin(hm) };
+    }
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: D.fusoHorario, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { dia: { Sun: "dom", Mon: "seg", Tue: "ter", Wed: "qua", Thu: "qui", Fri: "sex", Sat: "sab" }[p.weekday], min: Number(p.hour) * 60 + Number(p.minute) };
+  }
+  const N = agora();
+  const H = (dia) => D.horarios[dia] && D.horarios[dia].map(paraMin);
+  function proximaAbertura() {
+    const i = DIAS.indexOf(N.dia);
+    for (let k = 1; k <= 7; k++) { const d = DIAS[(i + k) % 7]; if (H(d)) return { dia: d, k, abre: H(d)[0] }; }
+    return null;
+  }
+  const quandoTxt = (p) => (p.k === 1 ? "amanhã" : NOMES[p.dia].toLowerCase());
+  function situacao() {
+    const h = H(N.dia);
+    if (h && N.min >= h[0] && N.min < h[1]) {
+      const f = h[1] - N.min;
+      return f <= 45
+        ? { estado: "fechando", curto: `Servindo, para às ${hora(h[1])}`, longo: `Sim, mas só até as ${hora(h[1])}.` }
+        : { estado: "aberto", curto: `Servindo agora, até ${hora(h[1])}`, longo: `Sim, até as ${hora(h[1])}.` };
+    }
+    if (h && N.min < h[0]) return { estado: "fechado", curto: `Começa a servir às ${hora(h[0])}`, longo: `Ainda não. Começa às ${hora(h[0])}.` };
+    const p = proximaAbertura();
+    return { estado: "fechado", curto: `Almoço encerrado. Volta ${quandoTxt(p)} às ${hora(p.abre)}`, longo: `Não. Volta ${quandoTxt(p)} às ${hora(p.abre)}.` };
+  }
+  const S = situacao();
+  // dia em destaque: hoje, ou o próximo dia com almoço se hoje não abre ou já fechou
+  const diasCardapio = Object.keys(D.cardapio);
+  let destaque = N.dia, destaqueTxt = "Hoje tem";
+  const hHoje = H(N.dia);
+  if (!D.cardapio[N.dia] || !hHoje || N.min >= hHoje[1]) {
+    const p = proximaAbertura();
+    destaque = p.dia; destaqueTxt = p.k === 1 ? "Amanhã tem" : `${NOMES[p.dia]} tem`;
+  }
+
+  /* ---- textos fixos ---- */
+  document.title = `${D.nome} · ${D.tipo}`;
+  $$('[data-dado="nome"]').forEach((el) => (el.textContent = D.nome));
+  $$("[data-status]").forEach((el) => { el.textContent = S.curto; el.dataset.estado = S.estado; });
+  $$("[data-status-longo]").forEach((el) => { el.textContent = S.longo; el.dataset.estado = S.estado; });
+  const fotoSet = (img, f) => { img.srcset = `img/${f}-celular.webp 900w, img/${f}-1200.webp 1200w, img/${f}.webp 2000w`; img.src = `img/${f}.webp`; };
+
+  /* ---- placa de hoje ---- */
+  const P = D.cardapio[destaque];
+  $("#hoje-tem").textContent = destaqueTxt;
+  $("#hoje-prato").textContent = P.prato;
+  $("#hoje-desc").textContent = P.descricao;
+  const foto = $("#hoje-foto"); fotoSet(foto, P.foto); foto.alt = P.alt;
+  $("#hoje-valores").innerHTML = D.tamanhos.map((t) => `<div><span>${esc(t.nome)}</span><strong class="preco">${reais(t.preco + (P.acrescimo || 0))}</strong></div>`).join("");
+  $("#wa-hoje").href = wa(D.mensagens.hoje.replace("{prato}", P.prato.toLowerCase()).replace("{dia}", destaque === N.dia ? "hoje" : NOMES[destaque].toLowerCase()));
+
+  /* ---- abas da semana ---- */
+  const abas = $("#abas");
+  abas.innerHTML = diasCardapio.map((d) => `<button type="button" role="tab" id="aba-${d}" aria-controls="painel" aria-selected="false" tabindex="-1" data-dia="${d}">${CURTO[d]}${d === N.dia ? " · hoje" : ""}<small>${esc(D.cardapio[d].curto)}</small></button>`).join("");
+  $("#tamanhos").innerHTML = D.tamanhos.map((t, i) => `<span><input type="radio" name="tamanho" id="tam-${t.id}" value="${t.id}"${i === D.tamanhoInicial ? " checked" : ""}><label for="tam-${t.id}"><b>${esc(t.nome)}</b><strong class="preco" data-tam="${t.id}"></strong><small>${esc(t.serve)}</small></label></span>`).join("");
+  let diaSel = destaque, qtd = 1;
+  function atualizarPedido() {
+    const p = D.cardapio[diaSel];
+    const t = D.tamanhos.find((x) => x.id === $('input[name="tamanho"]:checked').value);
+    $$("[data-tam]").forEach((el) => { const tt = D.tamanhos.find((x) => x.id === el.dataset.tam); el.textContent = reais(tt.preco + (p.acrescimo || 0)); });
+    const total = (t.preco + (p.acrescimo || 0)) * qtd;
+    $("#qtd").textContent = qtd;
+    $("#menos").setAttribute("aria-disabled", qtd <= 1); $("#mais").setAttribute("aria-disabled", qtd >= D.maxQuantidade);
+    $("#total").textContent = reais(total);
+    const quando = diaSel === N.dia ? "hoje" : NOMES[diaSel].toLowerCase();
+    const item = t.marmita ? `${qtd} ${qtd > 1 ? "marmitas" : "marmita"} ${t.rotulo}` : `mesa para ${qtd} ${qtd > 1 ? "pessoas" : "pessoa"}`;
+    const msg = (t.marmita ? D.mensagens.marmita : D.mensagens.mesa).replace("{itens}", item).replace("{prato}", p.prato.toLowerCase()).replace("{quando}", quando).replace("{total}", reais(total));
+    $("#wa-pedido").href = wa(msg);
+    $("#wa-barra").href = wa(msg);
+    $("#barra-texto").textContent = t.marmita ? `Pedir ${p.curto.toLowerCase()} · ${reais(total)}` : `Reservar mesa · ${reais(total)}`;
+    $("#wa-pedido").lastChild.textContent = t.marmita ? "Pedir no WhatsApp" : "Reservar mesa no WhatsApp";
+  }
+  function escolherDia(d, foco) {
+    diaSel = d;
+    $$("button", abas).forEach((b) => { const on = b.dataset.dia === d; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; if (on && foco) b.focus(); });
+    $("#painel").setAttribute("aria-labelledby", `aba-${d}`);
+    const p = D.cardapio[d];
+    const img = $("#painel-foto"); img.sizes = "(max-width: 860px) 100vw, 55vw"; fotoSet(img, p.foto); img.alt = p.alt;
+    $("#painel-prato").textContent = p.prato;
+    $("#painel-desc").textContent = p.descricao;
+    $("#painel-acomp").innerHTML = p.acompanha.map((a) => `<li>${esc(a)}</li>`).join("");
+    $("#painel-nota").textContent = d === N.dia ? D.notaHoje : D.notaOutroDia.replace("{dia}", NOMES[d].toLowerCase());
+    atualizarPedido();
+  }
+  abas.addEventListener("click", (e) => { const b = e.target.closest("button[data-dia]"); if (b) escolherDia(b.dataset.dia); });
+  abas.addEventListener("keydown", (e) => {
+    const i = diasCardapio.indexOf(diaSel);
+    const mapa = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: diasCardapio.length - 1 };
+    if (!(e.key in mapa)) return;
+    e.preventDefault();
+    escolherDia(diasCardapio[(mapa[e.key] + diasCardapio.length) % diasCardapio.length], true);
+  });
+  $("#tamanhos").addEventListener("change", atualizarPedido);
+  $("#menos").addEventListener("click", () => { if (qtd > 1) { qtd--; atualizarPedido(); } });
+  $("#mais").addEventListener("click", () => { if (qtd < D.maxQuantidade) { qtd++; atualizarPedido(); } });
+  escolherDia(destaque);
+
+  /* ---- preços, fixos, marmita, cozinha ---- */
+  $("#base").innerHTML = D.base.map((b) => `<li>${esc(b)}</li>`).join("");
+  $("#tabela-tam tbody").innerHTML = D.tamanhos.map((t) => `<tr><th scope="row">${esc(t.nome)}</th><td>${esc(t.serve)}</td><td class="preco">${reais(t.preco)}</td></tr>`).join("");
+  $("#obs-precos").textContent = D.obsPrecos;
+  $("#fixos").innerHTML = D.fixos.map((f) => `<li><strong>${esc(f.nome)}</strong><span class="preco">${f.acrescimo ? `+ ${reais(f.acrescimo)}` : "mesmo preço"}</span><small>${esc(f.detalhe)}</small></li>`).join("");
+  $("#passos").innerHTML = D.passosMarmita.map((p) => `<li><div><strong>${esc(p.titulo)}</strong><span class="suave">${esc(p.texto)}</span></div></li>`).join("");
+  $("#entrega").innerHTML = D.entrega.map((e) => `<dt>${esc(e.titulo)}</dt><dd class="suave">${esc(e.texto)}</dd>`).join("");
+  $("#txt-cozinha").textContent = D.textoCozinha;
+
+  /* ---- horário ---- */
+  $("#semana").innerHTML = DIAS.slice(1).concat("dom").map((d) => {
+    const h = H(d); const hj = d === N.dia;
+    return `<li class="${hj ? "hoje" : ""}${h ? "" : " fechado"}"${hj ? ' aria-current="date"' : ""}><span>${NOMES[d]}${hj ? " · hoje" : ""}</span><span class="num">${h ? `${hora(h[0])} às ${hora(h[1])}` : "Fechado"}</span></li>`;
+  }).join("");
+  $("#dica").textContent = D.dicaHorario;
+
+  /* ---- endereço, perguntas ---- */
+  const E = D.endereco;
+  $("#endereco").innerHTML = `${esc(E.rua)}<br>${esc(E.bairro)}, ${esc(E.cidade)}`;
+  $("#referencia").textContent = E.referencia;
+  $("#rodape-endereco").textContent = `${E.rua} · ${E.bairro}, ${E.cidade}`;
+  $("#infos").innerHTML = D.infos.map((i) => `<div><dt>${esc(i.titulo)}</dt><dd class="suave">${esc(i.texto)}</dd></div>`).join("");
+  $("#lista-perguntas").innerHTML = D.perguntas.map((q) => `<details><summary>${esc(q.pergunta)}<svg aria-hidden="true"><use href="#i-mais"/></svg></summary><p>${esc(q.resposta)}</p></details>`).join("");
+
+  /* ---- links fixos ---- */
+  $$("[data-wa]").forEach((a) => { const m = D.mensagens[a.dataset.wa]; if (m) a.href = wa(m); });
+  $$('a[href^="https://wa.me/"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+
+  /* ---- menu no celular ---- */
+  const menu = $("#menu"), bm = $(".botao-menu");
+  const fechar = (foco) => { menu.classList.remove("aberto"); bm.setAttribute("aria-expanded", "false"); bm.textContent = "Menu"; if (foco) bm.focus(); };
+  bm.addEventListener("click", () => {
+    const abrir = !menu.classList.contains("aberto");
+    menu.classList.toggle("aberto", abrir); bm.setAttribute("aria-expanded", String(abrir)); bm.textContent = abrir ? "Fechar" : "Menu";
+    if (abrir) $("#menu-lista a").focus();
+  });
+  $("#menu-lista").addEventListener("click", (e) => { if (e.target.closest("a")) fechar(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("aberto")) fechar(true); });
+  document.addEventListener("click", (e) => { if (menu.classList.contains("aberto") && !menu.contains(e.target)) fechar(false); });
+
+  /* ---- barra fixa: aparece depois da abertura, some no cardápio e no rodapé ---- */
+  const barra = $("#barra-wa");
+  if ("IntersectionObserver" in window) {
+    const vis = { abertura: true, painel: false, rodape: false };
+    const upd = () => barra.classList.toggle("visivel", !vis.abertura && !vis.painel && !vis.rodape);
+    const obs = (el, k) => new IntersectionObserver(([e]) => { vis[k] = e.isIntersecting; upd(); }).observe(el);
+    obs($("header"), "abertura"); obs($("#painel"), "painel"); obs($(".rodape"), "rodape");
+  }
+});
+</script>
+
+<script>
+/* ======================================================================
+   DADOS DO NEGÓCIO: edite só esta parte
+   Tudo na página (nome, cardápio da semana, preços, horários e links do
+   WhatsApp) sai daqui. Horários "HH:MM"; null = fechado.
+   Preços em reais com ponto (24.5 = R$ 24,50).
+   Cada prato do dia usa a foto img/<foto>.webp e img/<foto>-celular.webp.
+   A foto precisa mostrar o prato citado.
+   ====================================================================== */
+window.DADOS = {
+  nome: "Panela de Ferro",
+  tipo: "restaurante",
+  whatsapp: "5500900000000",               // só números: 55 + DDD + número
+  fusoHorario: "America/Sao_Paulo",
+
+  endereco: {
+    rua: "Rua do Mercado, 44",
+    bairro: "Centro",
+    cidade: "Juiz de Fora, MG",
+    referencia: "Na esquina com a Rua das Flores, em frente ao ponto de ônibus. Toldo verde."
+  },
+
+  // Horário do almoço
+  horarios: {
+    seg: ["11:00", "15:00"],
+    ter: ["11:00", "15:00"],
+    qua: ["11:00", "15:00"],
+    qui: ["11:00", "15:00"],
+    sex: ["11:00", "15:00"],
+    sab: ["11:00", "16:00"],
+    dom: null
+  },
+  dicaHorario: "Entre 12h e 13h tem fila. Quem chega às 11h30 ou depois das 13h30 senta na hora.",
+
+  // Prato do dia. "curto" aparece nas abas; "acrescimo" soma ao preço do tamanho.
+  cardapio: {
+    seg: { prato: "Bife acebolado", curto: "Bife", foto: "bife-acebolado", alt: "Prato com bife acebolado, arroz, feijão, batata frita, tomate e rúcula.", descricao: "Bife de alcatra na chapa com cebola, batata frita e salada de tomate.", acompanha: ["arroz", "feijão", "batata frita", "salada"] },
+    ter: { prato: "Frango assado", curto: "Frango", foto: "frango-assado", alt: "Frango assado dourado com batatas cozidas e salsinha num prato.", descricao: "Coxa e sobrecoxa assadas no forno, com batata cozida na manteiga e salsinha.", acompanha: ["arroz", "feijão", "batata cozida", "salada"] },
+    qua: { prato: "Feijoada", curto: "Feijoada", foto: "feijoada-prato", alt: "Prato de feijoada com arroz, couve refogada, farofa, carnes e fatia de laranja.", descricao: "Feijão preto com carnes, servido no prato com couve, farofa e laranja.", acompanha: ["arroz", "couve", "farofa", "laranja"], acrescimo: 4 },
+    qui: { prato: "Macarronada", curto: "Macarrão", foto: "macarronada", alt: "Espaguete com molho de tomate e almôndegas, com queijo ralado por cima.", descricao: "Espaguete ao molho de tomate com almôndegas de carne e queijo ralado.", acompanha: ["salada", "pão"] },
+    sex: { prato: "Moqueca de peixe", curto: "Moqueca", foto: "moqueca", alt: "Panela com moqueca de peixe em molho de dendê e leite de coco, com pimentão e coentro.", descricao: "Peixe em postas no leite de coco e dendê, com pimentão, tomate e coentro.", acompanha: ["arroz", "pirão", "farofa"], acrescimo: 6 },
+    sab: { prato: "Feijoada completa", curto: "Feijoada", foto: "feijoada-completa", alt: "Mesa com panela de feijoada, arroz, couve, farofa, laranja, torresmo e vinagrete.", descricao: "A feijoada de sábado vem completa, em travessas: com torresmo e vinagrete.", acompanha: ["arroz", "couve", "farofa", "laranja", "torresmo", "vinagrete"], acrescimo: 8 }
+  },
+
+  // Tamanhos. "marmita: true" monta a mensagem de marmita; senão, de mesa.
+  tamanhos: [
+    { id: "prato", nome: "No prato", rotulo: "no prato", serve: "para comer aqui", preco: 24, marmita: false },
+    { id: "p", nome: "Marmita P", rotulo: "P", serve: "1 pessoa com pouca fome", preco: 20, marmita: true },
+    { id: "g", nome: "Marmita G", rotulo: "G", serve: "1 pessoa com fome", preco: 26, marmita: true }
+  ],
+  tamanhoInicial: 2,
+  maxQuantidade: 10,
+  notaHoje: "Pedidos de marmita para hoje até as 14h. Retire no balcão ou receba no bairro.",
+  notaOutroDia: "Pode pedir com antecedência: a marmita de {dia} sai a partir das 11h30.",
+
+  base: ["arroz branco", "feijão", "salada do dia", "farofa", "suco de fruta no prato"],
+  obsPrecos: "Feijoada, moqueca e feijoada completa têm acréscimo, já somado no cardápio da semana. Suco vem só no prato, não na marmita.",
+
+  fixos: [
+    { nome: "Strogonoff de frango", detalhe: "com arroz e batata palha", acrescimo: 0 },
+    { nome: "Omelete com salada", detalhe: "de queijo ou de presunto e queijo", acrescimo: 0 },
+    { nome: "Filé de frango grelhado", detalhe: "com arroz, feijão e legumes", acrescimo: 2 }
+  ],
+
+  passosMarmita: [
+    { titulo: "Escolha o dia e o tamanho", texto: "No cardápio da semana, acima. A mensagem do WhatsApp vai pronta." },
+    { titulo: "A gente confirma", texto: "Respondemos com o total e o horário de retirada ou entrega." },
+    { titulo: "Retire ou receba", texto: "No balcão, sem fila, ou entregue no bairro. Paga na retirada ou na entrega." }
+  ],
+  entrega: [
+    { titulo: "Retirada", texto: "No balcão, das 11h30 às 14h30." },
+    { titulo: "Entrega", texto: "Centro e bairros vizinhos, taxa de R$ 5." },
+    { titulo: "Pedido", texto: "Até as 14h para o mesmo dia." }
+  ],
+  textoCozinha: "Tudo sai da cozinha no mesmo dia: o feijão é cozido de manhã e o arroz é feito em duas levas, às 10h30 e às 12h30. O que sobra não volta no dia seguinte.",
+
+  infos: [
+    { titulo: "Pagamento", texto: "Pix, cartão de débito e crédito, vale-refeição e dinheiro." },
+    { titulo: "Mesas", texto: "Salão com 12 mesas. Grupo acima de 8 pessoas, avise antes." },
+    { titulo: "Acessibilidade", texto: "Entrada sem degrau e banheiro adaptado." }
+  ],
+
+  perguntas: [
+    { pergunta: "Tem opção sem carne?", resposta: "Tem. O omelete sai todo dia, e o prato pode vir com ovo frito no lugar da carne, no mesmo preço." },
+    { pergunta: "A marmita vem com talher?", resposta: "Vem com garfo e faca descartáveis e guardanapo. Se não precisar, avise e a gente não manda." },
+    { pergunta: "Dá pra trocar o acompanhamento?", resposta: "Dá trocar a batata por salada ou por legumes, sem custo." },
+    { pergunta: "Abre no jantar?", resposta: "Não. A gente só serve almoço." },
+    { pergunta: "Aceita encomenda para empresa?", resposta: "Aceita, a partir de 10 marmitas, com um dia de antecedência. Peça no WhatsApp." }
+  ],
+
+  // Mensagens prontas do WhatsApp. {prato}, {dia}, {itens}, {quando} e {total} são trocados automaticamente.
+  mensagens: {
+    hoje: "Oi! Quero marmita de {prato} para {dia}. Tamanho (P ou G) e quantas:",
+    marmita: "Oi! Quero {itens} de {prato} para {quando}. Pelo site fica {total}. Retirada no balcão ou entrega (com o endereço):",
+    mesa: "Oi! Quero reservar {itens} para {quando}, no almoço de {prato}. Chego por volta das:",
+    onde: "Oi! Como faço pra chegar aí? Vou sair do bairro:",
+    pergunta: "Oi! Tenho uma dúvida:"
+  }
+};
+</script>
+</body>
+</html>

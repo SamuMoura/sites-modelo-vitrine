@@ -1,0 +1,585 @@
+{
+ "format": "taste-look/1",
+ "kind": "place",
+ "views": [
+  {
+   "height": 900,
+   "width": 1440,
+   "reduced": false,
+   "scroll": 8439,
+   "firstBytes": 358537,
+   "samples": 176,
+   "shape": {
+    "type": [
+     96,
+     700,
+     98,
+     -30
+    ],
+    "fill": [
+     243,
+     198,
+     35
+    ],
+    "bands": [
+     0,
+     900,
+     2275,
+     3130,
+     3872,
+     4973,
+     5777,
+     6753,
+     7725,
+     8543
+    ],
+    "menu": [
+     [
+      4,
+      2,
+      17,
+      5
+     ],
+     [
+      41,
+      2,
+      4,
+      5
+     ],
+     [
+      47,
+      2,
+      5,
+      5
+     ],
+     [
+      53,
+      2,
+      6,
+      5
+     ],
+     [
+      61,
+      2,
+      8,
+      5
+     ],
+     [
+      71,
+      2,
+      12,
+      5
+     ],
+     [
+      85,
+      2,
+      11,
+      5
+     ]
+    ],
+    "heading": [
+     21,
+     23,
+     58,
+     21
+    ],
+    "media": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "action": [
+     34,
+     57,
+     19,
+     6
+    ],
+    "rhythm": [
+     100,
+     153,
+     95,
+     82,
+     122,
+     89
+    ],
+    "tones": [
+     3,
+     2,
+     3,
+     4,
+     6,
+     4,
+     2,
+     7,
+     13,
+     14,
+     10,
+     4,
+     3,
+     4,
+     12,
+     10,
+     4,
+     4,
+     4,
+     5,
+     9,
+     9,
+     5,
+     5
+    ],
+    "accent": 2
+   },
+   "controls": 34,
+   "findings": [],
+   "counts": {},
+   "inspectMs": 558,
+   "image": "desktop.jpg",
+   "frames": [
+    0,
+    444,
+    888,
+    1332,
+    1777,
+    2221,
+    2665,
+    3109,
+    3553,
+    3997,
+    4442,
+    4886,
+    5330,
+    5774,
+    6218,
+    6662,
+    7107,
+    7551,
+    7995,
+    8439
+   ],
+   "elapsedMs": 1869
+  },
+  {
+   "height": 844,
+   "width": 390,
+   "reduced": false,
+   "scroll": 10094,
+   "firstBytes": 324397,
+   "samples": 172,
+   "shape": {
+    "type": [
+     41,
+     700,
+     98,
+     -30
+    ],
+    "fill": [
+     243,
+     198,
+     35
+    ],
+    "bands": [
+     0,
+     791,
+     3092,
+     4290,
+     5176,
+     6024,
+     6952,
+     7638,
+     8499,
+     9644
+    ],
+    "menu": [
+     [
+      5,
+      2,
+      44,
+      5
+     ],
+     [
+      75,
+      2,
+      20,
+      6
+     ]
+    ],
+    "heading": [
+     0,
+     11,
+     100,
+     9
+    ],
+    "media": [
+     0,
+     49,
+     100,
+     37
+    ],
+    "action": [
+     5,
+     31,
+     72,
+     7
+    ],
+    "rhythm": [
+     94,
+     273,
+     142,
+     105,
+     100,
+     110
+    ]
+   },
+   "controls": 30,
+   "findings": [
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "#topo > a:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Computed colors give 1.00:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "eyebrow",
+     "where": "#prateleiras > div:nth-of-type(1) > article:nth-of-type(3) > h3:nth-of-type(1)",
+     "what": "Remove the label over the heading. Move useful facts beside the decision."
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#pedidos",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    }
+   ],
+   "counts": {
+    "contrast": 1,
+    "eyebrow": 1,
+    "triplet": 1
+   },
+   "inspectMs": 593,
+   "image": "phone.jpg",
+   "frames": [
+    0,
+    887,
+    1773,
+    2660,
+    3547,
+    4433,
+    5320,
+    6206,
+    7093,
+    7980,
+    8866,
+    10094
+   ],
+   "elapsedMs": 1604
+  },
+  {
+   "height": 768,
+   "width": 1024,
+   "reduced": false,
+   "scroll": 7674,
+   "firstBytes": 358537,
+   "samples": 176,
+   "shape": {
+    "type": [
+     77,
+     700,
+     98,
+     -30
+    ],
+    "fill": [
+     243,
+     198,
+     35
+    ],
+    "menu": [
+     [
+      23,
+      10,
+      6,
+      6
+     ],
+     [
+      30,
+      10,
+      7,
+      6
+     ],
+     [
+      39,
+      10,
+      8,
+      6
+     ],
+     [
+      49,
+      10,
+      11,
+      6
+     ],
+     [
+      61,
+      10,
+      16,
+      6
+     ],
+     [
+      80,
+      10,
+      15,
+      6
+     ]
+    ],
+    "heading": [
+     9,
+     24,
+     81,
+     20
+    ],
+    "media": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "action": [
+     27,
+     59,
+     27,
+     7
+    ],
+    "rhythm": [
+     100,
+     188,
+     98,
+     90,
+     118,
+     100
+    ]
+   },
+   "controls": 34,
+   "findings": [
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#prateleiras > div:nth-of-type(1) > article:nth-of-type(3) > p:nth-of-type(1)",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#pedidos",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    }
+   ],
+   "counts": {
+    "headline": 1,
+    "triplet": 1
+   },
+   "inspectMs": 592,
+   "image": "1024x768.jpg",
+   "elapsedMs": 621
+  },
+  {
+   "height": 1024,
+   "width": 768,
+   "reduced": false,
+   "scroll": 9382,
+   "firstBytes": 324397,
+   "samples": 171,
+   "shape": {
+    "type": [
+     62,
+     700,
+     98,
+     -30
+    ],
+    "fill": [
+     243,
+     198,
+     35
+    ],
+    "menu": [
+     [
+      4,
+      2,
+      26,
+      4
+     ],
+     [
+      85,
+      2,
+      11,
+      5
+     ]
+    ],
+    "heading": [
+     4,
+     25,
+     91,
+     12
+    ],
+    "media": [
+     0,
+     0,
+     100,
+     100
+    ],
+    "action": [
+     20,
+     48,
+     36,
+     5
+    ],
+    "rhythm": [
+     100,
+     133,
+     98,
+     106,
+     108,
+     120
+    ]
+   },
+   "controls": 29,
+   "findings": [
+    {
+     "level": "review",
+     "code": "triplet",
+     "where": "#pedidos",
+     "what": "Three equal blocks. Could the work or a comparison explain this better?"
+    }
+   ],
+   "counts": {
+    "triplet": 1
+   },
+   "inspectMs": 519,
+   "image": "768x1024.jpg",
+   "elapsedMs": 549
+  },
+  {
+   "height": 720,
+   "width": 320,
+   "reduced": true,
+   "scroll": 10381,
+   "firstBytes": 324397,
+   "samples": 171,
+   "shape": {
+    "type": [
+     38,
+     700,
+     98,
+     -30
+    ],
+    "fill": [
+     243,
+     198,
+     35
+    ],
+    "menu": [
+     [
+      6,
+      3,
+      54,
+      6
+     ],
+     [
+      69,
+      2,
+      24,
+      7
+     ]
+    ],
+    "heading": [
+     0,
+     13,
+     100,
+     15
+    ],
+    "media": [
+     0,
+     67,
+     100,
+     36
+    ],
+    "action": [
+     6,
+     45,
+     88,
+     9
+    ],
+    "rhythm": [
+     112,
+     315,
+     198,
+     122,
+     114,
+     136
+    ]
+   },
+   "controls": 30,
+   "findings": [
+    {
+     "level": "review",
+     "code": "contrast",
+     "where": "#topo > a:nth-of-type(1) > span:nth-of-type(1)",
+     "what": "Computed colors give 1.00:1 against the nearest solid surface. Inspect actual pixels, aim for 3:1."
+    },
+    {
+     "level": "review",
+     "code": "headline",
+     "where": "#titulo",
+     "what": "3 lines. Aim for two at most. Try more width, a new break or a smaller readable size. Keep the subject, verb and conditions. Fit the place, date or price beside the heading."
+    },
+    {
+     "level": "review",
+     "code": "reflow",
+     "where": "span near 14413px",
+     "what": "With 20px default type, page extends by 22px. Open reflow-20.jpg. Wrap the group before shrinking text."
+    }
+   ],
+   "counts": {
+    "contrast": 1,
+    "headline": 1,
+    "reflow": 2
+   },
+   "inspectMs": 204,
+   "image": "320x720.jpg",
+   "reflow": [
+    {
+     "standard": 16,
+     "root": 16,
+     "extra": 0
+    },
+    {
+     "standard": 20,
+     "root": 20,
+     "extra": 22,
+     "across": {
+      "where": "span near 14413px",
+      "y": 14413
+     },
+     "image": "reflow-20.jpg"
+    },
+    {
+     "standard": 32,
+     "root": 32,
+     "extra": 210,
+     "across": {
+      "where": "span near 39px",
+      "y": 39
+     },
+     "image": "reflow-32.jpg"
+    }
+   ],
+   "elapsedMs": 473
+  }
+ ],
+ "readyMs": 571,
+ "sampledMs": 5688,
+ "elapsedMs": 6033,
+ "page": "page.jpg",
+ "overview": "overview.jpg"
+}

@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pente Fino · barbearia</title>
+<meta name="description" content="Corte, degradê e barba na navalha com toalha quente. Monte seu atendimento, veja preço e tempo, e marque o horário pelo WhatsApp.">
+<meta name="theme-color" content="#dcdfe0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121314'/%3E%3Cpath d='M6 21 24 9l2 2-17 13z' fill='%23c8741e'/%3E%3Cpath d='M17 15l9-4' stroke='%23dcdfe0' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Pente Fino · barbearia">
+<meta property="og:description" content="Corte e barba com hora marcada. Monte o atendimento, veja preço e tempo, e marque no WhatsApp.">
+<meta property="og:image" content="img/compartilhar.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/familjen-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ============ CORES E MEDIDAS ============ */
+:root {
+  --aco: #dcdfe0;            /* aço da bancada: fundo claro */
+  --aco-2: #c9cdcf;
+  --aco-3: #eef0f0;
+  --capa: #121314;           /* capa preta: fundo escuro e texto */
+  --capa-2: #1f2123;
+  --ambar: #c8741e;          /* cabo de casco da navalha: ações e totais */
+  --ambar-claro: #e08a2e;
+  --ambar-texto: #8a4a0c;    /* âmbar legível sobre fundo claro */
+  --papel: #fbfaf6;          /* papel da comanda */
+  --texto-suave: #4c5256;
+  --texto-suave-escuro: #b4babd;
+
+  /* cores das etapas na linha do tempo da comanda */
+  --e-corte: #121314;
+  --e-barba: #c8741e;
+  --e-extra: #7d868b;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --margem: clamp(1.25rem, 4.5vw, 4.5rem);
+  --largura: 78rem;
+  --raio: 10px;
+}
+
+@font-face { font-family: "Anybody"; src: url("fonts/anybody.woff2") format("woff2"); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; src: url("fonts/familjen-grotesk.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+body {
+  margin: 0; background: var(--aco); color: var(--capa);
+  font-family: "Familjen Grotesk", ui-sans-serif, system-ui, sans-serif;
+  font-size: clamp(1.0625rem, 1rem + .25vw, 1.1875rem); line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; font-family: "Anybody", ui-sans-serif, system-ui, sans-serif; font-weight: 760; font-stretch: 72%; line-height: 1; letter-spacing: -0.005em; text-wrap: balance; }
+h2 { font-size: clamp(2.3rem, 1.4rem + 4vw, 5.25rem); }
+h3 { font-size: clamp(1.3rem, 1.1rem + .7vw, 1.75rem); line-height: 1.08; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-underline-offset: .2em; }
+::selection { background: var(--ambar); color: var(--capa); }
+:focus-visible { outline: 3px solid var(--capa); outline-offset: 3px; border-radius: 4px; }
+.escuro :focus-visible, .salao :focus-visible { outline-color: var(--ambar-claro); }
+.num { font-variant-numeric: tabular-nums; }
+.suave { color: var(--texto-suave); }
+.escuro { background: var(--capa); color: var(--aco-3); }
+.escuro .suave { color: var(--texto-suave-escuro); }
+.faixa { padding: clamp(4rem, 9vw, 8rem) var(--margem); }
+.miolo { max-width: var(--largura); margin: 0 auto; }
+.pular { position: absolute; left: .75rem; top: -4rem; z-index: 100; padding: .75rem 1rem; background: var(--ambar); color: var(--capa); font-weight: 700; border-radius: 6px; }
+.pular:focus { top: .75rem; }
+.so-leitor { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ============ BOTÕES ============ */
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 3.25rem; padding: .8em 1.4em; border: 0; border-radius: 6px;
+  background: var(--ambar); color: var(--capa);
+  font: inherit; font-weight: 700; font-size: 1.0625rem; line-height: 1.1; text-decoration: none; cursor: pointer;
+  box-shadow: 0 1px 0 rgba(255,255,255,.3) inset, 0 8px 18px -10px rgba(0,0,0,.6);
+  transition: transform 160ms var(--ease-out), background-color 200ms ease;
+  -webkit-tap-highlight-color: transparent;
+  max-width: 100%; text-align: center;
+}
+.botao svg { width: 1.25em; height: 1.25em; flex: none; }
+.botao:active { transform: scale(.97); }
+@media (hover: hover) and (pointer: fine) { .botao:hover { background: var(--ambar-claro); } }
+.botao.escuro-btn { background: var(--capa); color: var(--aco-3); }
+@media (hover: hover) and (pointer: fine) { .botao.escuro-btn:hover { background: #2a2d30; } }
+.botao.contorno { background: transparent; color: inherit; box-shadow: inset 0 0 0 2px currentColor; }
+@media (hover: hover) and (pointer: fine) { .botao.contorno:hover { background: rgba(18,19,20,.06); } }
+.link-wa { display: inline-flex; align-items: center; gap: .45em; min-height: 44px; font-weight: 700; color: var(--ambar-texto); text-decoration: underline; text-decoration-thickness: 2px; }
+.link-wa svg { width: 1.1em; height: 1.1em; flex: none; }
+.escuro .link-wa { color: var(--ambar-claro); }
+
+/* ============ SELO ============ */
+.selo { display: inline-flex; align-items: center; gap: .5em; font-weight: 700; font-size: .9375rem; line-height: 1.25; }
+.selo::before { content: ""; width: .7em; height: .7em; border-radius: 2px; transform: rotate(45deg); background: #8c9396; flex: none; }
+.selo[data-estado="aberto"]::before { background: #2f9e62; }
+.selo[data-estado="fechando"]::before { background: var(--ambar); }
+.selo[data-estado="fechado"]::before { background: #b8402a; }
+
+/* ============ ABERTURA (frase) ============ */
+.abertura {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-areas:
+    "marca menu menu"
+    "titulo titulo titulo"
+    "contexto foto foto"
+    "acao foto foto";
+  gap: clamp(1.25rem, 2.5vw, 2.5rem) clamp(1rem, 3vw, 3rem);
+  align-items: start;
+  padding: clamp(1.25rem, 2.5vw, 2.25rem) var(--margem) 0;
+  max-width: calc(var(--largura) + 12rem); margin: 0 auto;
+}
+.marca { grid-area: marca; display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; justify-self: start;
+  font-family: "Anybody", sans-serif; font-weight: 820; font-stretch: 62%; font-size: clamp(1.5rem, 1.2rem + 1vw, 2.2rem); letter-spacing: .01em; text-decoration: none; line-height: 1; }
+.marca svg { width: 1.3em; height: 1.3em; color: var(--ambar); }
+.menu { grid-area: menu; justify-self: end; text-align: right; }
+.menu ul { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 1.1rem; }
+.menu a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+.botao-menu { display: none; }
+.abertura h1 {
+  grid-area: titulo;
+  font-size: clamp(2.6rem, 1rem + 7.6vw, 9.5rem);
+  font-weight: 800; font-stretch: 66%; line-height: .94; letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.abertura h1 .objeto {
+  display: inline-block; vertical-align: middle;
+  width: 1.75em; height: 1.13em; margin: -.2em .02em 0;
+  object-fit: contain;
+  filter: drop-shadow(0 .08em .06em rgba(0,0,0,.28));
+  transform: rotate(-6deg);
+}
+.abertura .contexto { grid-area: contexto; display: grid; gap: .9rem; align-self: end; max-width: 30ch; }
+.abertura .foto { grid-area: foto; margin: 0; border-radius: var(--raio) var(--raio) 0 0; overflow: hidden; align-self: end; }
+.abertura .foto img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: 55% 40%; }
+.abertura .acao { grid-area: acao; align-self: start; justify-self: start; display: grid; gap: .5rem; justify-items: start; }
+.abertura .acao .botao { font-size: 1.125rem; min-height: 3.6rem; padding-inline: clamp(1rem, 4vw, 1.6em); }
+.abertura .acao { min-width: 0; max-width: 100%; }
+.bancada { height: 14px; background: linear-gradient(180deg, #f5f6f6 0, #b9bec0 40%, #9da3a6 100%); box-shadow: 0 6px 14px -6px rgba(0,0,0,.4); }
+
+@media (max-width: 900px) {
+  .abertura {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "marca menu" "titulo titulo" "contexto contexto" "acao acao" "foto foto";
+    min-height: 0; gap: 1.25rem;
+  }
+  .abertura .contexto { max-width: none; }
+  .abertura .acao { justify-self: start; justify-items: start; padding-bottom: 0; }
+  .abertura .foto { margin: .75rem calc(-1 * var(--margem)) 0; border-radius: 0; }
+  .abertura .foto img { aspect-ratio: 16 / 11; }
+  .menu ul { display: none; }
+  .botao-menu {
+    display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.1rem; border: 0; border-radius: 6px;
+    background: var(--capa); color: var(--aco-3); font: inherit; font-weight: 700; cursor: pointer;
+    transition: transform 160ms var(--ease-out);
+  }
+  .botao-menu:active { transform: scale(.97); }
+  .menu.aberto { position: relative; }
+  .menu.aberto ul {
+    display: grid; justify-items: stretch; gap: 0; position: absolute; right: 0; top: calc(100% + .5rem); z-index: 40;
+    width: min(18rem, calc(100vw - 2 * var(--margem))); padding: .5rem; border-radius: 10px;
+    background: var(--capa); color: var(--aco-3); text-align: left; box-shadow: 0 24px 40px -14px rgba(0,0,0,.6);
+    transform-origin: top right; animation: menu-entra 200ms var(--ease-out);
+  }
+  .menu.aberto ul a { min-height: 48px; padding: .4rem .9rem; border-radius: 6px; font-size: 1.125rem; }
+  .menu.aberto ul a:hover { background: var(--capa-2); text-decoration: none; }
+}
+@media (max-width: 360px) { .abertura h1 { font-size: 2.3rem; } }
+@keyframes menu-entra { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
+
+/* ============ MONTE SEU ATENDIMENTO ============ */
+.montar-grade { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.montar-grade > div > p { margin-top: 1.25rem; max-width: 46ch; }
+.grupo { border: 0; margin: 2.25rem 0 0; padding: 0; min-width: 0; }
+.grupo legend { padding: 0; margin-bottom: .8rem; font-family: "Anybody", sans-serif; font-weight: 760; font-stretch: 72%; font-size: 1.5rem; }
+.opcoes { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: .5rem; }
+.opcao { position: relative; }
+.opcao input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.opcao label {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1rem; align-items: baseline;
+  min-height: 3.5rem; padding: .75rem 1rem; border-radius: 8px; cursor: pointer;
+  background: var(--capa-2); box-shadow: inset 0 0 0 1px rgba(238,240,240,.12);
+  transition: background-color 180ms ease, box-shadow 180ms ease, transform 160ms var(--ease-out);
+}
+.opcao input:active + label { transform: scale(.98); }
+@media (hover: hover) and (pointer: fine) { .opcao label:hover { box-shadow: inset 0 0 0 1px rgba(238,240,240,.4); } }
+.opcao .nome { font-weight: 700; }
+.opcao .preco { font-weight: 700; }
+.opcao .det { grid-column: 1 / -1; font-size: .875rem; color: var(--texto-suave-escuro); }
+.opcao input:checked + label { background: var(--aco-3); color: var(--capa); box-shadow: inset 0 0 0 2px var(--ambar); }
+.opcao input:checked + label .det { color: var(--texto-suave); }
+.opcao input:focus-visible + label { outline: 3px solid var(--ambar); outline-offset: 2px; }
+
+/* comanda */
+.comanda-lugar { position: sticky; top: 1.5rem; }
+.comanda {
+  position: relative; background: var(--papel); color: var(--capa);
+  padding: 1.75rem 1.5rem 2.25rem; border-radius: 4px 4px 0 0;
+  box-shadow: 0 30px 50px -24px rgba(0,0,0,.7);
+  --serra: 10px;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--serra)) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--serra) * 2) var(--serra) repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--serra)) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--serra) * 2) var(--serra) repeat-x;
+}
+.comanda h3 { font-size: 1.6rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; }
+.comanda h3 small { font-family: "Familjen Grotesk", sans-serif; font-size: .875rem; font-weight: 500; color: var(--texto-suave); }
+.comanda ul { margin: 1.25rem 0 0; padding: 0; list-style: none; border-top: 2px solid var(--capa); }
+.comanda li { display: grid; grid-template-columns: .7rem minmax(0, 1fr) auto minmax(0, auto); gap: .65rem; align-items: baseline; padding: .65rem 0; border-bottom: 1px dashed #b9bcbd; font-size: 1rem; }
+.comanda li i { width: .7rem; height: .7rem; border-radius: 2px; align-self: center; }
+.comanda li .min { color: var(--texto-suave); min-width: 4.2ch; text-align: right; }
+.comanda li .valor { font-weight: 700; min-width: 7ch; text-align: right; }
+@media (max-width: 420px) { .comanda { padding-inline: 1.1rem; } .comanda li { grid-template-columns: .7rem minmax(0, 1fr) auto; } .comanda li .min { grid-column: 2; grid-row: 2; text-align: left; } .comanda li .valor { grid-row: 1 / 3; grid-column: 3; } }
+.comanda .vazio { grid-template-columns: 1fr; color: var(--texto-suave); }
+.tempo { display: flex; height: 12px; margin-top: 1.25rem; border-radius: 3px; overflow: hidden; background: var(--aco-2); }
+.tempo span { height: 100%; transition: flex-grow 320ms var(--ease-out); flex: 0 0 auto; }
+.total { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1rem; margin-top: 1.25rem; }
+.total .rotulo { font-weight: 700; }
+.total .valor { font-family: "Anybody", sans-serif; font-weight: 820; font-stretch: 70%; font-size: clamp(2.2rem, 1.6rem + 2.6vw, 3.25rem); max-width: 100%; overflow-wrap: anywhere; line-height: 1; }
+.total-min { margin-top: .35rem; text-align: right; font-weight: 700; }
+.cabe { margin-top: 1.25rem; padding: .8rem 1rem; border-radius: 6px; background: var(--aco-3); font-size: .9375rem; line-height: 1.4; }
+.quando { border: 0; margin: 1.25rem 0 0; padding: 0; }
+.quando legend { padding: 0; margin-bottom: .5rem; font-weight: 700; font-size: .9375rem; }
+.quando div { display: flex; gap: .4rem; flex-wrap: wrap; }
+.quando span { position: relative; }
+.quando input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.quando label { display: inline-flex; align-items: center; min-height: 44px; padding: .4rem .9rem; border-radius: 999px; box-shadow: inset 0 0 0 1.5px var(--aco-2); font-weight: 600; cursor: pointer; transition: background-color 160ms ease; }
+.quando input:checked + label { background: var(--capa); color: var(--aco-3); box-shadow: none; }
+.quando input:focus-visible + label { outline: 3px solid var(--ambar); outline-offset: 2px; }
+.comanda .botao { width: 100%; margin-top: 1.25rem; }
+.comanda .nota { margin-top: .9rem; font-size: .8125rem; color: var(--texto-suave); }
+@media (max-width: 960px) {
+  .montar-grade { grid-template-columns: minmax(0, 1fr); }
+  .comanda-lugar { position: static; }
+}
+
+/* ============ HOJE ============ */
+.hoje-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.hoje-grade .estado { margin-top: 1.5rem; font-family: "Anybody", sans-serif; font-weight: 760; font-stretch: 72%; font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.4rem); line-height: 1.05; }
+.hoje-grade .estado .selo { font-size: inherit; font-family: inherit; font-weight: inherit; }
+.hoje-grade .estado .selo::before { width: .45em; height: .45em; }
+.hoje-grade > div > p.suave { margin-top: 1rem; max-width: 40ch; }
+.semana { width: 100%; border-collapse: collapse; table-layout: fixed; overflow-wrap: anywhere; }
+.semana caption { text-align: left; font-weight: 700; padding-bottom: .5rem; }
+.semana th, .semana td { padding: .75rem clamp(.4rem, 2vw, .9rem); text-align: left; border-bottom: 1px solid var(--aco-2); }
+.semana td { text-align: right; }
+.semana th { font-weight: 500; }
+.semana tr.hoje th, .semana tr.hoje td { background: var(--capa); color: var(--aco-3); font-weight: 700; border-color: var(--capa); }
+.semana tr.hoje td { color: var(--ambar-claro); }
+@media (max-width: 860px) { .hoje-grade { grid-template-columns: minmax(0, 1fr); } }
+
+/* horário em papel de comanda */
+.hoje-grade { align-items: center; }
+.ficha {
+  position: relative; background: var(--papel); color: var(--capa);
+  padding: 1.5rem clamp(1rem, 3vw, 1.75rem) 2.25rem; border-radius: 4px 4px 0 0;
+  transform: rotate(.8deg); box-shadow: 0 24px 40px -24px rgba(18,19,20,.55);
+  --serra: 10px;
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--serra)) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--serra) * 2) var(--serra) repeat-x;
+          mask: linear-gradient(#000 0 0) top / 100% calc(100% - var(--serra)) no-repeat, conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--serra) * 2) var(--serra) repeat-x;
+}
+.ficha-titulo { margin: 0 0 .75rem; padding-bottom: .75rem; border-bottom: 2px solid var(--capa); font-family: "Anybody", sans-serif; font-weight: 820; font-stretch: 66%; font-size: 1.6rem; line-height: 1; }
+.ficha .semana th, .ficha .semana td { border-bottom: 1px dashed #b9bcbd; }
+.ficha .semana tr.hoje th, .ficha .semana tr.hoje td { border-color: var(--capa); }
+@media (max-width: 860px) { .ficha { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ficha { transform: none; } }
+
+/* ============ CORTES (mosaico) ============ */
+.cortes-cabeca { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 3rem; }
+.cortes-cabeca p { max-width: 36ch; }
+.mosaico { display: grid; grid-template-columns: 1.5fr 1fr; grid-template-rows: auto auto; gap: clamp(1rem, 2vw, 1.5rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+.mosaico figure { margin: 0; position: relative; border-radius: var(--raio); overflow: hidden; background: var(--capa); color: var(--aco-3); }
+.mosaico img { width: 100%; height: 100%; object-fit: cover; }
+.mosaico .grande { grid-row: span 2; }
+.mosaico .grande img { aspect-ratio: auto; min-height: 100%; object-position: 40% 40%; }
+.mosaico .peq img { aspect-ratio: 16 / 10; }
+.mosaico figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 3rem 1.25rem 1.1rem; background: linear-gradient(180deg, rgba(18,19,20,0), rgba(18,19,20,.88)); display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
+.mosaico figcaption strong { font-family: "Anybody", sans-serif; font-weight: 760; font-stretch: 72%; font-size: clamp(1.4rem, 1.1rem + 1vw, 2rem); line-height: 1; }
+.mosaico figcaption span { font-weight: 700; }
+.mosaico figcaption { flex-wrap: wrap; }
+@media (max-width: 760px) {
+  .mosaico { grid-template-columns: 1fr; }
+  .mosaico .grande { grid-row: auto; }
+  .mosaico .grande img { aspect-ratio: 4 / 3.4; }
+}
+
+/* ============ BARBA ============ */
+.barba-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.barba-fotos { display: grid; grid-template-columns: 1fr .8fr; gap: 1rem; align-items: end; }
+.barba-fotos figure { margin: 0; border-radius: var(--raio); overflow: hidden; }
+.barba-fotos .a img { aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 50%; width: 100%; }
+.barba-fotos .b { margin-bottom: 3rem; }
+.barba-fotos .b img { aspect-ratio: 4 / 5; object-fit: cover; object-position: 30% 50%; width: 100%; }
+.etapas { margin: 2rem 0 0; padding: 0; list-style: none; display: grid; gap: 0; border-top: 1px solid rgba(238,240,240,.18); }
+.etapas li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgba(238,240,240,.18); }
+.etapas .num { font-family: "Anybody", sans-serif; font-weight: 760; font-stretch: 72%; font-size: 1.5rem; color: var(--ambar-claro); line-height: 1.1; }
+.etapas strong { display: block; }
+.barba-grade .texto > p { margin-top: 1.25rem; max-width: 44ch; }
+.barba-grade .acoes { margin-top: 2rem; }
+@media (max-width: 900px) { .barba-grade { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 480px) { .etapas li { grid-template-columns: minmax(0, 1fr); gap: .25rem; } .planos li { grid-template-columns: minmax(0, 1fr); } .planos .preco { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .3rem;  font-size: clamp(1.6rem, 8vw, 1.8rem); } }
+
+/* ============ SALÃO ============ */
+.salao { background: var(--capa); color: var(--aco-3); }
+.salao img { width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 60%; }
+.salao .miolo { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 1.5rem 4rem; padding: clamp(2.5rem, 5vw, 4rem) var(--margem) clamp(3rem, 6vw, 5rem); max-width: calc(var(--largura) + 2 * var(--margem)); }
+.salao h2 { font-size: clamp(2.4rem, 1.3rem + 4.6vw, 5.75rem); font-stretch: 64%; }
+.salao ul { margin: 0; padding: 0; list-style: none; display: grid; gap: .65rem; align-content: end; }
+.salao li { display: flex; gap: .75rem; align-items: baseline; }
+.salao li::before { content: ""; width: .5rem; height: .5rem; flex: none; transform: translateY(-.15em) rotate(45deg); background: var(--ambar); }
+@media (max-width: 860px) { .salao img { aspect-ratio: 4 / 3; } .salao .miolo { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ COMO MARCAR ============ */
+.marcar-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 5vw, 5rem); }
+.regras { margin: 0; display: grid; gap: 0; }
+.regras div { display: grid; grid-template-columns: minmax(0, 13rem) minmax(0, 1fr); gap: .5rem 2rem; padding: 1.25rem 0; border-top: 2px solid var(--capa); }
+.regras dt { font-family: "Anybody", sans-serif; font-weight: 760; font-stretch: 72%; font-size: 1.4rem; line-height: 1.1; }
+.regras dd { margin: 0; }
+@media (max-width: 760px) { .marcar-grade { grid-template-columns: minmax(0, 1fr); } .regras div { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ PLANO MENSAL ============ */
+.plano { background: var(--ambar); color: var(--capa); }
+.plano-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: end; }
+.plano-grade > div > p { margin-top: 1.25rem; max-width: 40ch; }
+.planos { margin: 0; padding: 0; list-style: none; display: grid; gap: 1rem; }
+.planos li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1.5rem; align-items: baseline; padding: 1.5rem; border-radius: 8px; background: var(--capa); color: var(--aco-3); }
+.planos h3 { font-size: clamp(1.5rem, 1.25rem + 1vw, 2.1rem); }
+.planos .preco { font-family: "Anybody", sans-serif; font-weight: 820; font-stretch: 70%; font-size: clamp(1.8rem, 1.5rem + 1.2vw, 2.6rem); color: var(--ambar-claro); line-height: 1; }
+.planos li { grid-template-columns: minmax(0, 1fr) minmax(0, auto); }
+.planos .preco small { font-family: "Familjen Grotesk", sans-serif; font-size: .45em; font-weight: 500; color: var(--texto-suave-escuro); }
+.planos p { grid-column: 1 / -1; color: var(--texto-suave-escuro); }
+.planos .link-wa { grid-column: 1 / -1; justify-self: start; color: var(--ambar-claro); }
+.plano .aviso-plano { margin-top: 1.25rem; font-size: .9375rem; }
+@media (max-width: 860px) { .plano-grade { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ ONDE FICA ============ */
+.onde-grade { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+.endereco { font-style: normal; margin-top: 1.5rem; font-family: "Anybody", sans-serif; font-weight: 760; font-stretch: 72%; font-size: clamp(1.8rem, 1.4rem + 1.6vw, 3rem); line-height: 1.02; }
+.onde-grade .ref { margin-top: 1rem; max-width: 42ch; }
+.onde-grade dl { margin: 0; display: grid; gap: 1.25rem; }
+.onde-grade dt { font-weight: 700; }
+.onde-grade dd { margin: .15rem 0 0; }
+.onde-grade .acoes { margin-top: 2rem; }
+@media (max-width: 860px) { .onde-grade { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ PERGUNTAS ============ */
+.perguntas-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: clamp(2rem, 5vw, 5rem); }
+.perguntas details { border-top: 1px solid var(--aco-2); }
+.perguntas details:last-of-type { border-bottom: 1px solid var(--aco-2); }
+.perguntas summary { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.5rem; padding: .85rem 0; cursor: pointer; list-style: none; font-weight: 700; font-size: 1.125rem; }
+.perguntas summary::-webkit-details-marker { display: none; }
+.perguntas summary svg { width: 1.2rem; height: 1.2rem; flex: none; transition: transform 200ms var(--ease-out); }
+.perguntas details[open] summary svg { transform: rotate(45deg); }
+.perguntas details p { padding: 0 0 1.25rem; max-width: 62ch; }
+.perguntas .mais { margin-top: 1.5rem; }
+@media (max-width: 860px) { .perguntas-grade { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ RODAPÉ ============ */
+.rodape { padding: clamp(3rem, 6vw, 5rem) var(--margem) calc(clamp(3rem, 6vw, 5rem) + env(safe-area-inset-bottom)); }
+.rodape .miolo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: end; }
+.rodape .marca { font-size: clamp(2.4rem, 1.6rem + 3vw, 4.5rem); }
+.rodape .aviso { font-size: .9375rem; max-width: 52ch; }
+.rodape small { display: block; margin-top: .6rem; font-size: .875rem; }
+@media (max-width: 760px) { .rodape .miolo { grid-template-columns: minmax(0, 1fr); } }
+
+/* ============ BARRA FIXA NO CELULAR ============ */
+.barra-wa { position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); z-index: 30; display: none; }
+.barra-wa .botao { width: 100%; flex-wrap: wrap; min-height: 3.5rem; box-shadow: 0 14px 30px -10px rgba(0,0,0,.6); }
+.barra-wa .botao span.num { font-weight: 500; }
+@media (max-width: 760px) {
+  html { scroll-padding-bottom: 6rem; }
+  .barra-wa { display: block; visibility: hidden; transform: translateY(160%); transition: transform 280ms var(--ease-out), visibility 0s 280ms; }
+  .barra-wa.visivel { visibility: visible; transform: none; transition: transform 280ms var(--ease-out), visibility 0s; }
+  .rodape { padding-bottom: 6.5rem; }
+}
+
+@media (min-width: 761px) {
+  .barra-wa { display: block; left: auto; right: 1.5rem; bottom: 1.5rem; visibility: hidden; transform: translateY(160%); transition: transform 280ms var(--ease-out), visibility 0s 280ms; }
+  .barra-wa.visivel { visibility: visible; transform: none; transition: transform 280ms var(--ease-out), visibility 0s; }
+  .barra-wa .botao { width: auto; padding-inline: 1.4em; }
+}
+@media (forced-colors: active) { input:checked + label { outline: 3px solid Highlight; outline-offset: -3px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
+}
+@media (forced-colors: active) { .botao, .opcao label, .quando label { border: 2px solid ButtonText; } }
+</style>
+</head>
+<body>
+<a class="pular" href="#montar">Pular para montar o atendimento</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.96L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91A9.84 9.84 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 2.2 0 4.27.86 5.83 2.42a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.13-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.16-.47-.28Z"/></symbol>
+  <symbol id="i-pente" viewBox="0 0 32 32"><path d="M3 9h26v6H3z" fill="currentColor"/><path d="M5 15v9M8 15v9M11 15v9M14 15v9M17 15v9M20 15v9M23 15v9M26 15v9" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
+<header class="abertura" id="topo">
+  <a class="marca" href="#topo" rel="home"><svg aria-hidden="true"><use href="#i-pente"/></svg><span data-dado="nome">Pente Fino</span></a>
+  <nav class="menu" aria-label="Principal" id="menu">
+    <button class="botao-menu" type="button" aria-expanded="false" aria-controls="menu-lista">Menu</button>
+    <ul id="menu-lista">
+      <li><a href="#montar">Preço e tempo</a></li>
+      <li><a href="#hoje">Horários</a></li>
+      <li><a href="#cortes">Cortes</a></li>
+      <li><a href="#barba">Barba</a></li>
+      <li><a href="#plano">Plano mensal</a></li>
+      <li><a href="#onde">Endereço</a></li>
+    </ul>
+  </nav>
+  <h1 id="titulo">Corte e barba <img class="objeto" src="img/navalha.webp" srcset="img/navalha-celular.webp 700w, img/navalha.webp 1400w" sizes="(max-width: 760px) 22vw, 16vw" width="1400" height="905" alt="na navalha"> com hora marcada</h1>
+  <div class="contexto">
+    <p class="selo" data-status>Vendo o horário…</p>
+    <p class="suave"><span data-dado="chamada">Barbearia de bairro na Rua dos Ourives, 57.</span> Monte o atendimento abaixo e veja quanto custa e quanto demora.</p>
+  </div>
+  <figure class="foto">
+    <img src="img/navalha-acabamento.webp" srcset="img/navalha-acabamento-celular.webp 900w, img/navalha-acabamento-1200.webp 1200w, img/navalha-acabamento.webp 2000w" sizes="(max-width: 900px) 100vw, 40vw" width="2000" height="1333" alt="Barbeiro de luvas pretas fazendo o acabamento da costeleta de um cliente com a navalha." fetchpriority="high">
+  </figure>
+  <div class="acao">
+    <a class="botao" data-wa="abertura" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Marcar horário</a>
+    <a class="link-wa" href="#montar" style="color:inherit">Ver preço e tempo</a>
+  </div>
+</header>
+<div class="bancada" aria-hidden="true"></div>
+
+<main>
+  <!-- MONTE SEU ATENDIMENTO -->
+  <section class="faixa escuro" id="montar" aria-labelledby="t-montar">
+    <div class="miolo montar-grade">
+      <div>
+        <h2 id="t-montar">Quanto custa e quanto demora?</h2>
+        <p class="suave">Escolha o corte, a barba e o que mais quiser. A comanda soma o preço e os minutos e vai pronta para o WhatsApp.</p>
+        <fieldset class="grupo"><legend>Corte</legend><div class="opcoes" id="op-cortes"></div></fieldset>
+        <fieldset class="grupo"><legend>Barba</legend><div class="opcoes" id="op-barbas"></div></fieldset>
+        <fieldset class="grupo"><legend>Mais alguma coisa?</legend><div class="opcoes" id="op-extras"></div></fieldset>
+      </div>
+      <div class="comanda-lugar">
+        <div class="comanda" id="comanda">
+          <h3>Comanda <small id="comanda-dia"></small></h3>
+          <ul id="comanda-itens" aria-live="polite"></ul>
+          <div class="tempo" id="comanda-tempo" aria-hidden="true"></div>
+          <div class="total"><span class="rotulo">Total</span><span class="valor num" id="total-valor">R$ 0,00</span></div>
+          <p class="total-min num" id="total-min"></p>
+          <p class="cabe" id="cabe" aria-live="polite"></p>
+          <fieldset class="quando">
+            <legend>Quando você quer vir?</legend>
+            <div>
+              <span><input type="radio" name="quando" id="q-hoje" value="hoje" checked><label for="q-hoje">Hoje</label></span>
+              <span><input type="radio" name="quando" id="q-amanha" value="amanha"><label for="q-amanha">Amanhã</label></span>
+              <span><input type="radio" name="quando" id="q-outro" value="outro"><label for="q-outro">Outro dia</label></span>
+            </div>
+          </fieldset>
+          <a class="botao" id="wa-comanda" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Marcar este atendimento</a>
+          <p class="nota">O horário só fica marcado depois que a gente responder no WhatsApp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOJE -->
+  <section class="faixa" id="hoje" aria-labelledby="t-hoje">
+    <div class="miolo hoje-grade">
+      <div>
+        <h2 id="t-hoje">Dá pra ir hoje?</h2>
+        <p class="estado"><span class="selo" data-status-longo>Vendo o horário…</span></p>
+        <p class="suave" id="hoje-dica"></p>
+      </div>
+      <div class="ficha">
+        <p class="ficha-titulo" aria-hidden="true">Horário da casa</p>
+        <table class="semana" id="semana"><caption class="so-leitor">Horário de funcionamento</caption><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORTES -->
+  <section class="faixa" id="cortes" aria-labelledby="t-cortes" style="padding-top:0">
+    <div class="miolo">
+      <div class="cortes-cabeca">
+        <h2 id="t-cortes">Que corte vocês fazem?</h2>
+        <p class="suave">Do degradê ao corte só na tesoura. Se não souber o nome, mande uma foto do corte que quer no WhatsApp.</p>
+      </div>
+      <div class="mosaico">
+        <figure class="grande"><img src="img/degrade.webp" srcset="img/degrade-celular.webp 900w, img/degrade-1200.webp 1200w, img/degrade.webp 2000w" sizes="(max-width: 760px) 100vw, 58vw" width="2000" height="1333" loading="lazy" alt="Homem de perfil com degradê baixo na nuca e cabelo penteado para trás."><figcaption><strong>Degradê</strong><span class="num" data-preco="degrade"></span></figcaption></figure>
+        <figure class="peq"><img src="img/corte-tesoura.webp" srcset="img/corte-tesoura-celular.webp 900w, img/corte-tesoura-1200.webp 1200w, img/corte-tesoura.webp 2000w" sizes="(max-width: 760px) 100vw, 38vw" width="2000" height="1333" loading="lazy" alt="Mãos do barbeiro cortando cabelo na tesoura, com pente, vistas por trás do cliente."><figcaption><strong>Só tesoura</strong><span class="num" data-preco="tesoura"></span></figcaption></figure>
+        <figure class="peq"><img src="img/corte-infantil.webp" srcset="img/corte-infantil-celular.webp 900w, img/corte-infantil-1200.webp 1200w, img/corte-infantil.webp 2000w" sizes="(max-width: 760px) 100vw, 38vw" width="2000" height="1334" loading="lazy" alt="Menino de capa preta cortando o cabelo na cadeira da barbearia."><figcaption><strong>Infantil</strong><span class="num" data-preco="infantil"></span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- BARBA -->
+  <section class="faixa escuro" id="barba" aria-labelledby="t-barba">
+    <div class="miolo barba-grade">
+      <div class="barba-fotos">
+        <figure class="a"><img src="img/toalha-quente.webp" srcset="img/toalha-quente-celular.webp 900w, img/toalha-quente-1200.webp 1200w, img/toalha-quente.webp 2000w" sizes="(max-width: 900px) 55vw, 26vw" width="2000" height="1125" loading="lazy" alt="Barbeiro colocando toalha quente no rosto de um cliente deitado na cadeira."></figure>
+        <figure class="b"><img src="img/barba-maquina.webp" srcset="img/barba-maquina-celular.webp 900w, img/barba-maquina-1200.webp 1200w, img/barba-maquina.webp 2000w" sizes="(max-width: 900px) 45vw, 22vw" width="2000" height="1335" loading="lazy" alt="Barbeiro aparando a barba de um cliente com máquina e escova."></figure>
+      </div>
+      <div class="texto">
+        <h2 id="t-barba">Como é a barba na navalha?</h2>
+        <p class="suave">Leva uns 30 minutos. Dá pra fazer junto com o corte ou sozinha.</p>
+        <ol class="etapas">
+          <li><span class="num">5 min</span><div><strong>Toalha quente</strong><span class="suave">Amolece os fios e abre os poros. A lâmina passa sem puxar.</span></div></li>
+          <li><span class="num">15 min</span><div><strong>Espuma e navalha</strong><span class="suave">Lâmina descartável nova para cada cliente, aberta na sua frente.</span></div></li>
+          <li><span class="num">10 min</span><div><strong>Toalha fria e loção</strong><span class="suave">Fecha os poros e acalma a pele. Para pele sensível, avise antes.</span></div></li>
+        </ol>
+        <div class="acoes"><a class="botao" data-wa="barba" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Marcar só a barba</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALÃO -->
+  <section class="salao" id="salao" aria-labelledby="t-salao">
+    <img src="img/salao-cadeiras.webp" srcset="img/salao-cadeiras-celular.webp 900w, img/salao-cadeiras-1200.webp 1200w, img/salao-cadeiras.webp 2000w" sizes="100vw" width="2000" height="1331" loading="lazy" alt="Salão da barbearia com cadeiras de couro, bancada de madeira e paredes verdes.">
+    <div class="miolo">
+      <h2 id="t-salao">Quem marca não espera na fila</h2>
+      <ul id="salao-lista"></ul>
+    </div>
+  </section>
+
+  <!-- COMO MARCAR -->
+  <section class="faixa" id="marcar" aria-labelledby="t-marcar">
+    <div class="miolo marcar-grade">
+      <div>
+        <h2 id="t-marcar">E se eu me atrasar?</h2>
+      </div>
+      <dl class="regras" id="regras"></dl>
+    </div>
+  </section>
+
+  <!-- ONDE FICA -->
+  <section class="faixa" id="onde" aria-labelledby="t-onde">
+    <div class="miolo onde-grade">
+      <div>
+        <h2 id="t-onde">Onde fica</h2>
+        <address class="endereco" id="endereco">Rua dos Ourives, 57</address>
+        <p class="ref suave" id="referencia"></p>
+        <div class="acoes"><a class="botao contorno" data-wa="onde" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar como chegar</a></div>
+      </div>
+      <dl id="infos"></dl>
+    </div>
+  </section>
+
+  <!-- PERGUNTAS -->
+  <section class="faixa perguntas" id="perguntas" aria-labelledby="t-perguntas" style="padding-top:0">
+    <div class="miolo perguntas-grade">
+      <h2 id="t-perguntas">Ainda tem dúvida?</h2>
+      <div>
+        <div id="lista-perguntas"></div>
+        <p class="mais"><a class="link-wa" data-wa="pergunta" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Perguntar no WhatsApp</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANO MENSAL -->
+  <section class="faixa plano" id="plano" aria-labelledby="t-plano">
+    <div class="miolo plano-grade">
+      <div>
+        <h2 id="t-plano">Tem plano mensal?</h2>
+        <p>Paga uma vez por mês e usa quando quiser, com horário marcado.</p>
+        <p class="aviso-plano" id="aviso-plano"></p>
+      </div>
+      <ul class="planos" id="planos"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape escuro">
+  <div class="miolo">
+    <div>
+      <a class="marca" href="#topo"><svg aria-hidden="true"><use href="#i-pente"/></svg><span data-dado="nome">Pente Fino</span></a>
+      <p class="suave" id="rodape-endereco" style="margin-top:1rem"></p>
+    </div>
+    <div>
+      <p class="aviso suave">Site modelo. A marca Pente Fino, o endereço, o telefone, os horários e os preços são fictícios.</p>
+      <small class="suave">Fotos: Adobe Stock, licença gratuita. Fontes: Anybody e Familjen Grotesk (SIL Open Font License).</small>
+    </div>
+  </div>
+</footer>
+
+<aside class="barra-wa" id="barra-wa" aria-label="Atalho para o WhatsApp"><a class="botao" id="wa-barra" href="https://wa.me/5500900000000" tabindex="-1"><svg aria-hidden="true"><use href="#i-wa"/></svg>Marcar <span class="num" id="barra-resumo"></span></a></aside>
+
+<noscript><p style="padding:1rem;text-align:center">Para montar o atendimento e ver horários, ative o JavaScript. Ou chame no WhatsApp: <a href="https://wa.me/5500900000000">wa.me/5500900000000</a></p></noscript>
+
+<script>
+/* ======================================================================
+   Página: monta tudo a partir de DADOS (no fim do arquivo).
+   Não precisa mexer aqui para adaptar a um cliente.
+   ====================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  const D = window.DADOS;
+  if (!D) return;
+  /* dados estruturados para o Google: nome, endereço, telefone e horário saem do bloco DADOS */
+  const DIAS_LD = { seg: "Monday", ter: "Tuesday", qua: "Wednesday", qui: "Thursday", sex: "Friday", sab: "Saturday", dom: "Sunday" };
+  const ld = { "@context": "https://schema.org", "@type": "BarberShop", name: D.nome, telephone: "+" + D.whatsapp,
+    address: { "@type": "PostalAddress", streetAddress: D.endereco.rua, addressLocality: D.endereco.cidade, addressCountry: "BR" },
+    openingHoursSpecification: Object.entries(D.horarios).filter(([, h]) => h).map(([d, h]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: DIAS_LD[d], opens: h[0], closes: h[1] })) };
+  const ldTag = document.createElement("script"); ldTag.type = "application/ld+json"; ldTag.textContent = JSON.stringify(ld); document.head.append(ldTag);
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reais = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", minimumFractionDigits: v % 1 ? 2 : 0 });
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const wa = (msg) => `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const iconeWa = '<svg aria-hidden="true"><use href="#i-wa"/></svg>';
+  const DIAS = ["dom", "seg", "ter", "qua", "qui", "sex", "sab"];
+  const NOMES = { dom: "Domingo", seg: "Segunda", ter: "Terça", qua: "Quarta", qui: "Quinta", sex: "Sexta", sab: "Sábado" };
+  const paraMin = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
+  const hora = (min) => { const h = Math.floor(min / 60), m = min % 60; return m ? `${h}h${String(m).padStart(2, "0")}` : `${h}h`; };
+  const duracao = (min) => min >= 60 ? `${Math.floor(min / 60)}h${min % 60 ? String(min % 60).padStart(2, "0") : ""}` : `${min} min`;
+
+  /* ---- agora no fuso do negócio (teste: ?agora=2026-12-29T18:40) ---- */
+  function agora() {
+    const t = new URLSearchParams(location.search).get("agora");
+    if (t && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(t)) {
+      const [d, hm] = t.split("T"); const [a, m, dd] = d.split("-").map(Number);
+      return { dia: DIAS[new Date(Date.UTC(a, m - 1, dd)).getUTCDay()], min: paraMin(hm) };
+    }
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: D.fusoHorario, weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+    return { dia: { Sun: "dom", Mon: "seg", Tue: "ter", Wed: "qua", Thu: "qui", Fri: "sex", Sat: "sab" }[p.weekday], min: Number(p.hour) * 60 + Number(p.minute) };
+  }
+  const N = agora();
+  const H = (dia) => D.horarios[dia] && D.horarios[dia].map(paraMin);
+  function proximaAbertura() {
+    const i = DIAS.indexOf(N.dia);
+    for (let k = 1; k <= 7; k++) { const d = DIAS[(i + k) % 7]; if (H(d)) return { dia: d, k, abre: H(d)[0] }; }
+    return null;
+  }
+  const quandoTxt = (p) => (p.k === 1 ? "amanhã" : NOMES[p.dia].toLowerCase());
+  function situacao() {
+    const h = H(N.dia);
+    if (h && N.min >= h[0] && N.min < h[1]) {
+      const f = h[1] - N.min;
+      return f <= 60
+        ? { estado: "fechando", curto: `Aberto, fecha em ${f} min`, longo: `Aberto, mas fecha às ${hora(h[1])}.` }
+        : { estado: "aberto", curto: `Aberto agora, até ${hora(h[1])}`, longo: `Aberto agora, até ${hora(h[1])}.` };
+    }
+    if (h && N.min < h[0]) return { estado: "fechado", curto: `Fechado. Abre hoje às ${hora(h[0])}`, longo: `Abre hoje às ${hora(h[0])}.` };
+    const p = proximaAbertura();
+    return { estado: "fechado", curto: `Fechado. Abre ${quandoTxt(p)} às ${hora(p.abre)}`, longo: `Hoje não. Abre ${quandoTxt(p)} às ${hora(p.abre)}.` };
+  }
+  const S = situacao();
+
+  /* ---- textos ---- */
+  document.title = `${D.nome} · ${D.tipo}`;
+  $$('[data-dado="nome"]').forEach((el) => (el.textContent = D.nome));
+  $('[data-dado="chamada"]').textContent = `${D.chamada} na ${D.endereco.rua}.`;
+  $$("[data-status]").forEach((el) => { el.textContent = S.curto; el.dataset.estado = S.estado; });
+  $$("[data-status-longo]").forEach((el) => { el.textContent = S.longo; el.dataset.estado = S.estado; });
+
+  /* ---- montar atendimento ---- */
+  const opcao = (grupo, tipo, it, marcado) => `
+    <div class="opcao"><input type="${tipo}" name="${grupo}" id="${grupo}-${it.id}" value="${it.id}"${marcado ? " checked" : ""}>
+    <label for="${grupo}-${it.id}"><span class="nome">${esc(it.nome)}</span><span class="preco num">${it.preco ? reais(it.preco) : ""}</span><span class="det">${it.min ? `${it.min} min` : "—"}${it.detalhe ? ` · ${esc(it.detalhe)}` : ""}</span></label></div>`;
+  $("#op-cortes").innerHTML = D.cortes.map((c) => opcao("corte", "radio", c, c.id === D.inicial.corte)).join("");
+  $("#op-barbas").innerHTML = D.barbas.map((b) => opcao("barba", "radio", b, b.id === D.inicial.barba)).join("");
+  $("#op-extras").innerHTML = D.extras.map((x) => opcao("extra", "checkbox", x, false)).join("");
+
+  const escolha = () => {
+    const c = D.cortes.find((x) => x.id === ($('input[name="corte"]:checked') || {}).value);
+    const b = D.barbas.find((x) => x.id === ($('input[name="barba"]:checked') || {}).value);
+    const xs = $$('input[name="extra"]:checked').map((i) => D.extras.find((x) => x.id === i.value));
+    const itens = [];
+    if (c && c.min) itens.push({ ...c, etapa: "corte" });
+    if (b && b.min) itens.push({ ...b, etapa: "barba" });
+    xs.forEach((x) => itens.push({ ...x, etapa: "extra" }));
+    return itens;
+  };
+  const diaQuando = () => {
+    const v = $('input[name="quando"]:checked').value;
+    if (v === "hoje") return { txt: "hoje", dia: N.dia };
+    if (v === "amanha") return { txt: "amanhã", dia: DIAS[(DIAS.indexOf(N.dia) + 1) % 7] };
+    return { txt: "outro dia", dia: null };
+  };
+  function atualizarComanda() {
+    const itens = escolha();
+    const min = itens.reduce((s, i) => s + i.min, 0);
+    const preco = itens.reduce((s, i) => s + i.preco, 0);
+    const ul = $("#comanda-itens");
+    ul.innerHTML = itens.length
+      ? itens.map((i) => `<li><i style="background:var(--e-${i.etapa})"></i><span>${esc(i.nome)}</span><span class="min num">${i.min} min</span><span class="valor num">${reais(i.preco)}</span></li>`).join("")
+      : `<li class="vazio">Escolha pelo menos um serviço.</li>`;
+    $("#comanda-tempo").innerHTML = itens.map((i) => `<span style="flex-grow:${i.min};background:var(--e-${i.etapa})"></span>`).join("");
+    $("#total-valor").textContent = reais(preco);
+    $("#total-min").textContent = min ? `${duracao(min)} na cadeira` : "";
+    // cabe hoje?
+    const q = diaQuando();
+    let cabe = "";
+    const h = H(N.dia);
+    if (!min) cabe = "";
+    else if (q.txt === "hoje") {
+      if (h && N.min < h[1]) {
+        const inicio = Math.max(N.min + D.antecedenciaMinutos, h[0]);
+        const ultimo = h[1] - min;
+        cabe = inicio <= ultimo
+          ? `Ainda cabe hoje: o último horário possível para esse atendimento é ${hora(ultimo)}. A gente confirma se tem cadeira livre.`
+          : `Hoje não dá mais tempo: esse atendimento precisa começar até ${hora(ultimo)}. Que tal amanhã?`;
+      } else {
+        const p = proximaAbertura();
+        cabe = `Hoje está fechado. Abre ${quandoTxt(p)} às ${hora(p.abre)}.`;
+      }
+    } else if (q.txt === "amanhã") {
+      const hh = H(q.dia);
+      cabe = hh ? `Amanhã abre das ${hora(hh[0])} às ${hora(hh[1])}. Último horário para esse atendimento: ${hora(hh[1] - min)}.` : "Amanhã está fechado. Escolha outro dia.";
+    } else cabe = "Diga no WhatsApp o dia e o horário que prefere.";
+    $("#cabe").textContent = cabe;
+    $("#cabe").hidden = !cabe;
+    $("#comanda-dia").textContent = q.txt === "outro dia" ? "" : q.txt;
+    // mensagem
+    const nomes = itens.map((i) => i.nome.toLowerCase());
+    const lista = nomes.length > 1 ? `${nomes.slice(0, -1).join(", ")} e ${nomes[nomes.length - 1]}` : nomes.join("");
+    const pergunta = q.txt === "outro dia" ? "Que dia vocês têm horário?" : `Tem horário ${q.txt}?`;
+    const msg = itens.length
+      ? D.mensagens.comanda.replace("{servicos}", lista).replace("{duracao}", duracao(min)).replace("{preco}", reais(preco)).replace("{quando}", pergunta)
+      : D.mensagens.abertura;
+    const link = $("#wa-comanda");
+    link.href = wa(msg);
+    $("#wa-barra").href = wa(msg);
+    $("#barra-resumo").textContent = itens.length ? `· ${reais(preco)} · ${duracao(min)}` : "horário";
+  }
+  $("#montar").addEventListener("change", atualizarComanda);
+  /* hoje já fechou: a comanda começa em amanhã (ou outro dia) */
+  const hH = H(N.dia);
+  if (!hH || N.min >= hH[1] - 30) {
+    const p = proximaAbertura();
+    $(p && p.k === 1 ? "#q-amanha" : "#q-outro").checked = true;
+  }
+  atualizarComanda();
+
+  /* ---- hoje / semana ---- */
+  const tb = $("#semana tbody");
+  tb.innerHTML = DIAS.slice(1).concat("dom").map((d) => {
+    const h = H(d);
+    return `<tr${d === N.dia ? ' class="hoje"' : ""}><th scope="row">${NOMES[d]}${d === N.dia ? " (hoje)" : ""}</th><td class="num">${h ? `${hora(h[0])} às ${hora(h[1])}` : "Fechado"}</td></tr>`;
+  }).join("");
+  $("#hoje-dica").textContent = D.dicaHorario;
+
+  /* ---- cortes ---- */
+  $$("[data-preco]").forEach((el) => { const c = D.cortes.find((x) => x.id === el.dataset.preco); el.textContent = c ? `${reais(c.preco)} · ${c.min} min` : ""; });
+
+  /* ---- salão, regras, plano, endereço, perguntas ---- */
+  $("#salao-lista").innerHTML = D.salao.map((s) => `<li>${esc(s)}</li>`).join("");
+  $("#regras").innerHTML = D.regras.map((r) => `<div><dt>${esc(r.titulo)}</dt><dd>${esc(r.texto)}</dd></div>`).join("");
+  $("#planos").innerHTML = D.planos.map((p) => `<li><h3>${esc(p.nome)}</h3><span class="preco num">${reais(p.preco)}<small>/mês</small></span><p>${esc(p.detalhe)}</p><a class="link-wa" href="${wa(D.mensagens.plano.replace("{plano}", p.nome.toLowerCase()))}">${iconeWa}Quero esse plano</a></li>`).join("");
+  $("#aviso-plano").textContent = D.avisoPlano;
+  const E = D.endereco;
+  $("#endereco").innerHTML = `${esc(E.rua)}<br>${esc(E.bairro)}, ${esc(E.cidade)}`;
+  $("#referencia").textContent = E.referencia;
+  $("#rodape-endereco").textContent = `${E.rua} · ${E.bairro}, ${E.cidade}`;
+  $("#infos").innerHTML = D.infos.map((i) => `<div><dt>${esc(i.titulo)}</dt><dd class="suave">${esc(i.texto)}</dd></div>`).join("");
+  $("#lista-perguntas").innerHTML = D.perguntas.map((q) => `<details><summary>${esc(q.pergunta)}<svg aria-hidden="true"><use href="#i-mais"/></svg></summary><p>${esc(q.resposta)}</p></details>`).join("");
+
+  /* ---- links fixos ---- */
+  $$("[data-wa]").forEach((a) => { const m = D.mensagens[a.dataset.wa]; if (m) a.href = wa(m); });
+  $$('a[href^="https://wa.me/"]').forEach((a) => { a.target = "_blank"; a.rel = "noopener"; });
+
+  /* ---- menu no celular ---- */
+  const menu = $("#menu"), bm = $(".botao-menu");
+  const fechar = (foco) => { menu.classList.remove("aberto"); bm.setAttribute("aria-expanded", "false"); bm.textContent = "Menu"; if (foco) bm.focus(); };
+  bm.addEventListener("click", () => {
+    const abrir = !menu.classList.contains("aberto");
+    menu.classList.toggle("aberto", abrir); bm.setAttribute("aria-expanded", String(abrir)); bm.textContent = abrir ? "Fechar" : "Menu";
+    if (abrir) $("#menu-lista a").focus();
+  });
+  $("#menu-lista").addEventListener("click", (e) => { if (e.target.closest("a")) fechar(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("aberto")) fechar(true); });
+  document.addEventListener("click", (e) => { if (menu.classList.contains("aberto") && !menu.contains(e.target)) fechar(false); });
+
+  /* ---- barra fixa: aparece depois da abertura; some só quando o botão da comanda e o rodapé estão na tela ---- */
+  const barra = $("#barra-wa");
+  if ("IntersectionObserver" in window) {
+    const vis = { abertura: true, comanda: false, rodape: false };
+    const upd = () => barra.classList.toggle("visivel", !vis.abertura && !vis.comanda && !vis.rodape);
+    const obs = (el, k) => new IntersectionObserver(([e]) => { vis[k] = e.isIntersecting; upd(); }).observe(el);
+    obs($(".abertura"), "abertura"); obs($("#wa-comanda"), "comanda"); obs($(".rodape"), "rodape");
+  }
+});
+</script>
+
+<script>
+/* ======================================================================
+   DADOS DO NEGÓCIO: edite só esta parte
+   Tudo na página (nome, horários, serviços, preços, tempos e links do
+   WhatsApp) sai daqui. Horários "HH:MM"; null = fechado.
+   Preços em reais com ponto (42.5 = R$ 42,50). Tempos em minutos.
+   ====================================================================== */
+window.DADOS = {
+  nome: "Pente Fino",
+  tipo: "barbearia",
+  chamada: "Barbearia de bairro",            // a abertura completa com " na <rua>."
+  whatsapp: "5500900000000",                 // só números: 55 + DDD + número
+  fusoHorario: "America/Sao_Paulo",
+
+  endereco: {
+    rua: "Rua dos Ourives, 57",
+    bairro: "Vila Operária",
+    cidade: "Belo Horizonte, MG",
+    referencia: "Entre a farmácia e a lotérica, porta de vidro com a cadeira na vitrine. Dá pra parar na rua depois das 19h."
+  },
+
+  horarios: {
+    seg: null,
+    ter: ["09:00", "20:00"],
+    qua: ["09:00", "20:00"],
+    qui: ["09:00", "20:00"],
+    sex: ["09:00", "20:00"],
+    sab: ["08:00", "18:00"],
+    dom: null
+  },
+  antecedenciaMinutos: 30,   // para "cabe hoje?": tempo mínimo entre a mensagem e o início do atendimento
+  dicaHorario: "Sexta à tarde e sábado de manhã lotam primeiro. Terça e quarta cedo costumam ter horário no mesmo dia.",
+
+  cortes: [
+    { id: "social", nome: "Corte social", min: 30, preco: 40, detalhe: "máquina nas laterais, tesoura em cima" },
+    { id: "degrade", nome: "Degradê", min: 40, preco: 45, detalhe: "baixo, médio ou alto" },
+    { id: "maquina", nome: "Máquina inteira", min: 20, preco: 30, detalhe: "um pente só" },
+    { id: "tesoura", nome: "Só tesoura", min: 45, preco: 50, detalhe: "para cabelo mais comprido" },
+    { id: "infantil", nome: "Infantil", min: 30, preco: 35, detalhe: "até 12 anos" },
+    { id: "sem", nome: "Sem corte", min: 0, preco: 0 }
+  ],
+  barbas: [
+    { id: "sem", nome: "Sem barba", min: 0, preco: 0 },
+    { id: "aparar", nome: "Aparar na máquina", min: 15, preco: 20, detalhe: "acerta o volume e o contorno" },
+    { id: "navalha", nome: "Barba na navalha", min: 30, preco: 40, detalhe: "com toalha quente" },
+    { id: "desenho", nome: "Barba desenhada", min: 25, preco: 35, detalhe: "linhas na navalha" }
+  ],
+  extras: [
+    { id: "sobrancelha", nome: "Sobrancelha", min: 10, preco: 10, detalhe: "na navalha" },
+    { id: "lavagem", nome: "Lavagem", min: 10, preco: 10, detalhe: "antes do corte" },
+    { id: "pezinho", nome: "Pezinho entre cortes", min: 10, preco: 15, detalhe: "só o contorno" }
+  ],
+  inicial: { corte: "degrade", barba: "navalha" },
+
+  salao: ["3 cadeiras, cada uma com um barbeiro", "Atendimento com hora marcada; encaixe só se sobrar cadeira", "Ar-condicionado e Wi-Fi", "Cadeira infantil com assento elevado"],
+
+  regras: [
+    { titulo: "Atrasou até 10 min", texto: "Sem problema. A gente segura a cadeira." },
+    { titulo: "Atrasou mais", texto: "Fazemos o que der no tempo que sobrou ou reencaixamos no próximo horário livre do dia." },
+    { titulo: "Não vai dar pra vir", texto: "Avise no WhatsApp até 2 horas antes. Quem falta sem avisar duas vezes passa a marcar só com pagamento antecipado." },
+    { titulo: "Chegou sem marcar", texto: "Pode entrar e perguntar. Se tiver cadeira livre, a gente atende na hora." }
+  ],
+
+  planos: [
+    { nome: "Plano corte", preco: 120, detalhe: "Até 4 cortes no mês, qualquer tipo." },
+    { nome: "Plano corte e barba", preco: 210, detalhe: "Até 4 cortes e 4 barbas no mês. Sobrancelha inclusa." }
+  ],
+  avisoPlano: "O plano vale para uma pessoa, renova todo mês e pode ser cancelado quando quiser, sem multa.",
+
+  infos: [
+    { titulo: "Pagamento", texto: "Pix, cartão de débito e crédito, e dinheiro." },
+    { titulo: "Crianças", texto: "Atendemos a partir de 2 anos, sempre com um responsável." },
+    { titulo: "Acessibilidade", texto: "Entrada sem degrau. O banheiro não é adaptado." }
+  ],
+
+  perguntas: [
+    { pergunta: "A lâmina da navalha é trocada?", resposta: "Sim. Cada cliente recebe uma lâmina descartável nova, aberta na sua frente." },
+    { pergunta: "Posso levar uma foto do corte que eu quero?", resposta: "Pode e ajuda bastante. Mande no WhatsApp junto com a comanda ou mostre na hora." },
+    { pergunta: "Vocês fazem luzes ou pintura?", resposta: "Não. Aqui é só corte, barba e sobrancelha." },
+    { pergunta: "Corta cabelo crespo e cacheado?", resposta: "Corta. Se quiser manter o volume, avise no começo para o barbeiro usar mais tesoura do que máquina." },
+    { pergunta: "Dá pra marcar para duas pessoas juntas?", resposta: "Dá, se tiver duas cadeiras livres no mesmo horário. Diga no WhatsApp que são duas pessoas." }
+  ],
+
+  // Mensagens prontas do WhatsApp. {servicos}, {duracao}, {preco}, {quando} e {plano} são trocados automaticamente.
+  mensagens: {
+    abertura: "Oi! Quero marcar um horário. Quais horários vocês têm?",
+    comanda: "Oi! Quero marcar {servicos}. Pelo site fica {preco} e leva cerca de {duracao}. {quando}",
+    barba: "Oi! Quero marcar só a barba na navalha. Tem horário hoje?",
+    plano: "Oi! Quero saber mais sobre o {plano}. Como funciona para começar?",
+    onde: "Oi! Como faço pra chegar aí? Vou sair do bairro:",
+    pergunta: "Oi! Tenho uma dúvida:"
+  }
+};
+</script>
+</body>
+</html>
