@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffe14d">
+<title>Escritório · Prumo Contabilidade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ffe14d'/%3E%3Cpath d='M16 5v18m-6-6 6 6 6-6' stroke='%23121212' stroke-width='3' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ============ CORES E MEDIDAS (as mesmas do site) ============ */
+:root {
+  --marca: #ffe14d;
+  --tinta: #121212;
+  --tinta-suave: #4d4d4d;
+  --papel: #ffffff;
+  --cinza: #f3f3ef;
+  --linha: #e2e2dc;
+  --ok: #1f7a45;
+  --alerta: #a3261b;
+  --margem: clamp(1rem, 4vw, 2.5rem);
+}
+@font-face { font-family: "IBM Plex Sans"; src: url("fonts/ibm-plex-sans.woff2") format("woff2"); font-weight: 100 700; font-display: swap; }
+@font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--cinza); color: var(--tinta); font-family: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; font-size: 1rem; line-height: 1.5; }
+h1, h2, p { margin: 0; }
+button { font: inherit; }
+.mono { font-family: "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+.suave { color: var(--tinta-suave); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+.topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .75rem var(--margem); background: var(--marca); border-bottom: 2px solid var(--tinta); }
+.topo p { font-weight: 700; font-size: 1.1rem; }
+.topo .quem { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; font-size: .9375rem; }
+.link { min-height: 44px; padding: 0; border: 0; background: none; color: var(--tinta); font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+main { max-width: 64rem; margin: 0 auto; padding: clamp(1.5rem, 4vw, 3rem) var(--margem) 4rem; }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+
+.botao { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 1.1rem; border: 2px solid var(--tinta); background: var(--tinta); color: #fff; font-weight: 700; cursor: pointer; }
+.botao.contorno { background: transparent; color: var(--tinta); }
+.botao.contorno:hover { background: var(--marca); }
+.botao:disabled { opacity: .6; cursor: progress; }
+
+/* entrar */
+.entrar { max-width: 26rem; margin: 2rem auto 0; padding: 1.5rem; background: var(--papel); border: 2px solid var(--tinta); display: grid; gap: 1rem; }
+.entrar h1 { font-size: 1.6rem; line-height: 1.15; }
+.campo { display: grid; gap: .35rem; }
+.campo label { font-weight: 700; }
+.campo input { min-height: 48px; padding: .5rem .75rem; border: 2px solid var(--tinta); border-radius: 0; font: inherit; background: #fff; color: var(--tinta); }
+.msg { min-height: 1.5em; font-weight: 600; }
+.msg.erro { color: var(--alerta); }
+
+/* lista */
+.cabeca { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1.25rem; }
+.cabeca h1 { font-size: clamp(1.6rem, 1.2rem + 1.5vw, 2.2rem); line-height: 1.1; }
+.cabeca .controles { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; }
+.filtro { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font-weight: 600; cursor: pointer; }
+.filtro input { width: 1.2rem; height: 1.2rem; accent-color: var(--tinta); }
+.cliente { background: var(--papel); border: 2px solid var(--tinta); margin-bottom: 1.25rem; }
+.cliente h2 { padding: .75rem 1rem; font-size: 1rem; border-bottom: 2px solid var(--tinta); overflow-wrap: anywhere; }
+.envio { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .5rem 1rem; align-items: center; padding: .85rem 1rem; border-bottom: 1px dashed var(--linha); }
+.envio:last-child { border-bottom: 0; }
+.envio .doc { font-weight: 700; }
+.envio .arq { overflow-wrap: anywhere; }
+.envio .info { font-size: .875rem; }
+.envio .acoes { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: end; }
+.selo { display: inline-block; padding: 0 .45rem; font-size: .8125rem; font-weight: 700; border: 2px solid currentColor; }
+.selo.novo { background: var(--marca); color: var(--tinta); }
+.selo.ok { color: var(--ok); }
+.selo.vence { color: var(--alerta); }
+.vazio { padding: 2rem 1rem; text-align: center; background: var(--papel); border: 2px dashed var(--linha); }
+.aviso-prazo { margin-bottom: 1.25rem; font-size: .9375rem; }
+@media (max-width: 640px) {
+  .envio { grid-template-columns: minmax(0, 1fr); }
+  .envio .acoes { justify-content: start; }
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <p>Prumo · Escritório</p>
+  <div class="quem" id="quem" hidden><span id="quem-email" class="suave"></span><button type="button" class="link" id="sair">Sair</button></div>
+</header>
+
+<main>
+  <form class="entrar" id="entrar" novalidate hidden>
+    <h1>Documentos dos clientes</h1>
+    <p class="suave">Área só para a equipe. Entre com a conta cadastrada como funcionário.</p>
+    <div class="campo"><label for="email">E-mail</label><input type="email" id="email" autocomplete="username" maxlength="254" required></div>
+    <div class="campo"><label for="senha">Senha</label><input type="password" id="senha" autocomplete="current-password" maxlength="72" required></div>
+    <p class="msg" id="msg-entrar" role="status" aria-live="polite"></p>
+    <button type="submit" class="botao" id="botao-entrar">Entrar</button>
+    <p class="suave">Esqueceu a senha? Use "Esqueci a senha" no <a href="./#documentos">site</a>.</p>
+  </form>
+
+  <section id="painel" hidden aria-labelledby="titulo-painel">
+    <div class="cabeca">
+      <h1 id="titulo-painel">Documentos recebidos</h1>
+      <div class="controles">
+        <label class="filtro"><input type="checkbox" id="so-novos" checked> Só os não conferidos</label>
+        <button type="button" class="botao contorno" id="atualizar">Atualizar</button>
+      </div>
+    </div>
+    <p class="aviso-prazo suave">Os arquivos são apagados 3 dias depois do envio, conferidos ou não. Baixe e guarde no sistema do escritório o que for usar.</p>
+    <p class="msg" id="msg-painel" role="status" aria-live="polite"></p>
+    <div id="lista"></div>
+  </section>
+</main>
+
+<script>
+/* ======================================================================
+   CONFIGURAÇÃO: o mesmo endereço e a mesma chave PÚBLICA do index.html.
+   Quem é da equipe é decidido no banco (tabela "equipe"), nunca aqui.
+   ====================================================================== */
+const CONTA = { url: "https://eabvdjzrvbedexyokobh.supabase.co", chavePublica: "sb_publishable_SiSYcq0uKolPawbVsvcxLA_YiUPlATi" };
+
+(() => {
+  const $ = (s) => document.querySelector(s);
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const GUARDA = "prumo-escritorio";
+  let sessao = null, envios = [], relogio = null;
+
+  async function req(caminho, { metodo = "GET", corpo, token } = {}) {
+    const cab = { apikey: CONTA.chavePublica, "Content-Type": "application/json" };
+    if (token) cab.Authorization = `Bearer ${token}`;
+    const r = await fetch(CONTA.url + caminho, { method: metodo, headers: cab, body: corpo ? JSON.stringify(corpo) : undefined, credentials: "omit", cache: "no-store" });
+    const txt = await r.text(); let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) {}
+    if (!r.ok) { const e = new Error("falha"); e.status = r.status; e.codigo = j && (j.error_code || j.code || j.error); throw e; }
+    return j;
+  }
+  function guardar(s, email) {
+    if (!s) { sessao = null; try { localStorage.removeItem(GUARDA); } catch (e) {} return; }
+    sessao = { token: s.access_token, renova: s.refresh_token, vence: Math.floor(Date.now() / 1000) + Math.min(Number(s.expires_in) || 3600, 3600), email: (s.user && s.user.email) || email || (sessao && sessao.email) || "" };
+    try { localStorage.setItem(GUARDA, JSON.stringify({ r: sessao.renova, e: sessao.email })); } catch (e) {}
+  }
+  async function token() {
+    if (!sessao) throw Object.assign(new Error("sem sessão"), { status: 401 });
+    if (sessao.vence - 60 < Date.now() / 1000) guardar(await req("/auth/v1/token?grant_type=refresh_token", { metodo: "POST", corpo: { refresh_token: sessao.renova } }));
+    return sessao.token;
+  }
+  const msg = (el, t, erro = false) => { el.textContent = t; el.classList.toggle("erro", erro); };
+
+  function mostrar(logado) {
+    $("#entrar").hidden = logado; $("#painel").hidden = !logado; $("#quem").hidden = !logado;
+    $("#quem-email").textContent = logado ? sessao.email : "";
+    clearInterval(relogio);
+    if (logado) relogio = setInterval(() => { if (!document.hidden) carregar(); }, 60000);
+    else document.title = "Escritório · Prumo Contabilidade";
+  }
+
+  async function confirmarEquipe() {
+    const ok = await req("/rest/v1/rpc/eh_equipe", { metodo: "POST", token: await token(), corpo: {} });
+    if (ok !== true) { await sair(); msg($("#msg-entrar"), "Esta conta não é da equipe do escritório.", true); return false; }
+    return true;
+  }
+
+  $("#entrar").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = $("#email").value.trim().toLowerCase(), senha = $("#senha").value, b = $("#botao-entrar");
+    if (!email || !senha) return msg($("#msg-entrar"), "Preencha e-mail e senha.", true);
+    b.disabled = true; msg($("#msg-entrar"), "Um momento…");
+    try {
+      guardar(await req("/auth/v1/token?grant_type=password", { metodo: "POST", corpo: { email, password: senha } }), email);
+      $("#senha").value = "";
+      if (await confirmarEquipe()) { msg($("#msg-entrar"), ""); mostrar(true); carregar(); }
+    } catch (err) {
+      msg($("#msg-entrar"), err.status === 429 ? "Muitas tentativas. Espere alguns minutos." : (err.status === 400 ? "E-mail ou senha não conferem." : "Não deu certo agora. Tente de novo."), true);
+    } finally { b.disabled = false; }
+  });
+
+  async function sair() {
+    try { await req("/auth/v1/logout?scope=local", { metodo: "POST", token: sessao && sessao.token }); } catch (e) {}
+    guardar(null); envios = []; $("#lista").innerHTML = ""; mostrar(false);
+  }
+  $("#sair").addEventListener("click", sair);
+
+  /* ---- lista ---- */
+  const tamanho = (b) => b > 1048576 ? (b / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+  const quando = (d) => new Date(d).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  const horasRestantes = (d) => Math.max(0, Math.round((new Date(d).getTime() + 3 * 864e5 - Date.now()) / 36e5));
+
+  async function carregar() {
+    try {
+      const r = await req("/rest/v1/rpc/equipe_envios", { metodo: "POST", token: await token(), corpo: {} });
+      envios = Array.isArray(r) ? r : [];
+      pintar();
+    } catch (e) {
+      if (e.status === 401 || e.status === 403) { await sair(); msg($("#msg-entrar"), "Sua sessão terminou. Entre de novo.", true); }
+      else msg($("#msg-painel"), "Não deu para atualizar agora.", true);
+    }
+  }
+  function pintar() {
+    const novos = envios.filter((e) => !e.visto_em).length;
+    document.title = (novos ? `(${novos}) ` : "") + "Escritório · Prumo Contabilidade";
+    const lista = $("#so-novos").checked ? envios.filter((e) => !e.visto_em) : envios;
+    msg($("#msg-painel"), novos ? `${novos} documento(s) esperando conferência.` : "Nada esperando conferência.");
+    if (!lista.length) { $("#lista").innerHTML = '<p class="vazio suave">Nenhum documento por aqui.</p>'; return; }
+    const grupos = {};
+    lista.forEach((e) => { (grupos[e.email] = grupos[e.email] || []).push(e); });
+    $("#lista").innerHTML = Object.entries(grupos).map(([email, itens]) => `<section class="cliente"><h2>${esc(email)}</h2>${itens.map((e) => {
+      const h = horasRestantes(e.enviado);
+      const selo = e.visto_em ? '<span class="selo ok">Conferido</span>' : h < 24 ? `<span class="selo vence">Apaga em ${h} h</span>` : '<span class="selo novo">Novo</span>';
+      return `<div class="envio"><div><p><span class="doc">${esc(e.doc_nome)}</span> ${selo}</p><p class="arq">${esc(e.nome_arquivo)}</p><p class="info suave"><span class="mono">${tamanho(e.tamanho)}</span> · enviado ${quando(e.enviado)} · apaga em ${Math.ceil(h / 24)} dia(s)</p></div>
+        <div class="acoes"><button type="button" class="botao contorno" data-baixar="${esc(e.id)}">Baixar<span class="sr"> ${esc(e.nome_arquivo)}</span></button>${e.visto_em ? "" : `<button type="button" class="botao" data-visto="${esc(e.id)}">Marcar conferido<span class="sr"> ${esc(e.nome_arquivo)}</span></button>`}</div></div>`;
+    }).join("")}</section>`).join("");
+  }
+  $("#so-novos").addEventListener("change", pintar);
+  $("#atualizar").addEventListener("click", carregar);
+
+  $("#lista").addEventListener("click", async (ev) => {
+    const b = ev.target.closest("[data-baixar], [data-visto]"); if (!b) return;
+    const e = envios.find((x) => x.id === (b.dataset.baixar || b.dataset.visto)); if (!e) return;
+    b.disabled = true;
+    try {
+      if (b.dataset.baixar) {
+        /* link temporário de 2 minutos, gerado só para quem é da equipe */
+        const r = await req(`/storage/v1/object/sign/documentos/${e.caminho}`, { metodo: "POST", token: await token(), corpo: { expiresIn: 120 } });
+        const url = CONTA.url + "/storage/v1" + r.signedURL + "&download=" + encodeURIComponent(e.nome_arquivo);
+        const a = document.createElement("a"); a.href = url; a.rel = "noopener noreferrer"; document.body.append(a); a.click(); a.remove();
+      } else {
+        await req("/rest/v1/rpc/equipe_marcar_visto", { metodo: "POST", token: await token(), corpo: { p_id: e.id } });
+        await carregar();
+      }
+    } catch (err) { msg($("#msg-painel"), err.status === 404 || err.status === 400 ? "Esse arquivo já foi apagado." : "Não deu certo agora. Tente de novo.", true); }
+    finally { b.disabled = false; }
+  });
+
+  /* ---- começo ---- */
+  (async () => {
+    let salvo = null; try { salvo = JSON.parse(localStorage.getItem(GUARDA) || "null"); } catch (e) {}
+    if (salvo && typeof salvo.r === "string") {
+      try {
+        guardar(await req("/auth/v1/token?grant_type=refresh_token", { metodo: "POST", corpo: { refresh_token: salvo.r } }), salvo.e);
+        if (await confirmarEquipe()) { mostrar(true); return carregar(); }
+        return;
+      } catch (e) { guardar(null); }
+    }
+    mostrar(false);
+  })();
+})();
+</script>
+</body>
+</html>

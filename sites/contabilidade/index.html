@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prumo Contabilidade · contador para pequena empresa</title>
 <meta name="description" content="Contabilidade para MEI e pequenas empresas. Veja que documentos separar para o seu tipo de empresa, o horário de hoje e chame pelo WhatsApp.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://*.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="theme-color" content="#ffe14d">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23ffe14d'/%3E%3Cpath d='M16 5v16' stroke='%23121212' stroke-width='2.4'/%3E%3Cpath d='M10 21h12l-6 7z' fill='%23121212'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -97,6 +99,23 @@ a { color: var(--tinta); text-underline-offset: .2em; text-decoration-thickness:
 .menu a { overflow-wrap: anywhere; }
 .menu a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; text-decoration: none; }
 .menu a:hover { text-decoration: underline; }
+.botao-conta { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; padding: 0 1rem; border: 2px solid var(--tinta); background: transparent; color: var(--tinta); font: inherit; font-weight: 700; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.botao-conta svg { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+.botao-conta:hover { background: var(--tinta); color: var(--marca); }
+.botao-conta:focus-visible { outline: 3px solid var(--tinta); outline-offset: 3px; }
+.botao-conta[hidden] { display: none; }
+@media (min-width: 861px) { .cartaz .topo .menu { margin-left: auto; } }
+@media (max-width: 860px) {
+  .cartaz .topo .menu { order: 3; flex-basis: 100%; }
+  .botao-conta { order: 2; }
+}
+@media (max-width: 420px) {
+  .botao-conta { width: 44px; padding: 0; justify-content: center; }
+  .cartaz .topo { column-gap: .5rem; }
+  .cartaz .topo .marca-nome { flex: 1 1 0; font-size: clamp(1rem, .6rem + 2vw, 1.2rem); }
+  .botao-conta span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .botao-conta { transition: none; } }
 .cartaz .oferta { padding: clamp(2rem, 6vw, 5.5rem) var(--margem) clamp(2rem, 4vw, 3.5rem); display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: end; max-width: calc(var(--largura) + 2 * var(--margem)); }
 .cartaz h1 { font-size: min(clamp(2.6rem, 1.2rem + 5vw, 6.4rem), 11vw); font-stretch: 85%; line-height: .95; letter-spacing: -.035em; }
 .cartaz .lado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; justify-items: start; }
@@ -166,10 +185,50 @@ a { color: var(--tinta); text-underline-offset: .2em; text-decoration-thickness:
 .lista label span { justify-self: start; }
 .lista input:checked + label span { text-decoration: underline; text-decoration-color: var(--marca); text-decoration-thickness: .5em; text-underline-offset: -.35em; text-decoration-skip-ink: none; }
 .lista input:focus-visible + label { outline: 3px solid var(--tinta); outline-offset: 1px; }
+.lista li:has(.anexo) label { border-bottom: 0; }
+.anexo { position: relative; z-index: 1; display: grid; gap: .4rem; justify-items: start; padding: 0 .25rem .8rem 2.4rem; border-bottom: 1px dashed var(--linha); font-size: .875rem; }
+.anexo-item { margin: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 0 .75rem; }
+.anexo-item > span { font-weight: 600; overflow-wrap: anywhere; }
+.anexo-item small { color: var(--tinta-suave); }
+.anexo-item small.ok { color: var(--aberto); font-weight: 600; }
+.anexo button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--tinta); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.anexo .anexar { display: inline-flex; align-items: center; gap: .4rem; padding: 0 .85rem; border: 2px solid var(--tinta); text-decoration: none; }
+.anexo .anexar:hover { background: var(--marca); }
+.anexo .anexar:disabled { opacity: .6; cursor: progress; }
+.anexo button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.anexo-msg { margin: 0; font-weight: 600; }
+.anexo-msg:empty { display: none; }
+.anexo-msg.erro { color: #a3261b; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lista .novo { animation: item-entra 260ms var(--ease-out); }
 @keyframes item-entra { from { opacity: 0; transform: translateY(-4px); } }
 .resultado .nota { font-size: .875rem; }
 @media (max-width: 700px) { .docs .escolhas { grid-template-columns: minmax(0, 1fr); } }
+
+/* conta do cliente */
+.conta { margin-top: .25rem; padding-top: 1rem; border-top: 1px dashed var(--linha); display: grid; gap: .6rem; font-size: .9375rem; }
+.conta-acoes { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.conta-acoes button, .conta-links button { min-height: 44px; padding: 0; border: 0; background: none; color: var(--tinta); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.conta-acoes button:focus-visible, .conta-links button:focus-visible, .conta-fechar:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
+.conta-janela { width: min(28rem, calc(100vw - 2rem)); padding: 0; border: 2px solid var(--tinta); background: var(--papel); color: var(--tinta); }
+.conta-janela::backdrop { background: rgba(18,18,18,.55); }
+.conta-topo { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 1.25rem; background: var(--marca); border-bottom: 2px solid var(--tinta); }
+.conta-topo h2 { font-size: 1.4rem; }
+.conta-fechar { width: 44px; height: 44px; border: 0; background: none; font-size: 1.8rem; line-height: 1; cursor: pointer; color: var(--tinta); }
+.conta-janela form { display: grid; gap: 1rem; padding: 1.25rem; }
+.conta-intro { margin: 0; }
+.conta-campo { display: grid; gap: .35rem; }
+.conta-campo label { font-weight: 700; }
+.conta-campo input { min-height: 48px; padding: .5rem .75rem; border: 2px solid var(--tinta); border-radius: 0; background: #fff; color: var(--tinta); font: inherit; }
+.conta-campo input:focus-visible { outline: 3px solid var(--marca); outline-offset: 0; box-shadow: 0 0 0 5px var(--tinta); }
+.conta-campo small { font-size: .8125rem; }
+.conta-msg { margin: 0; min-height: 1.5em; font-weight: 600; }
+.conta-msg.erro { color: #a3261b; }
+.conta-janela .botao { width: 100%; }
+.conta-janela .botao:disabled { opacity: .6; cursor: progress; }
+.conta-janela .botao.perigo { background: #a3261b; color: #fff; }
+.conta-links { margin: 0; display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.conta-privacidade { margin: 0; padding: 0 1.25rem 1.25rem; font-size: .8125rem; }
 
 /* ============ PORTE ============ */
 .porte-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
@@ -328,6 +387,7 @@ a { color: var(--tinta); text-underline-offset: .2em; text-decoration-thickness:
         <li><a href="#onde">Endereço</a></li>
       </ul>
     </nav>
+    <button type="button" class="botao-conta" id="botao-conta" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><span>Entrar</span></button>
   </div>
   <div class="oferta">
     <h1>Contador para <span class="grifo">pequena empresa</span></h1>
@@ -375,6 +435,10 @@ a { color: var(--tinta); text-underline-offset: .2em; text-decoration-thickness:
           <ul class="lista" id="lista"></ul>
           <a class="botao" id="wa-docs" href="https://wa.me/5500900000000"><svg aria-hidden="true"><use href="#i-wa"/></svg>Chamar no WhatsApp com esta lista</a>
           <p class="nota suave" id="nota-docs"></p>
+          <div class="conta" id="conta" hidden>
+            <p id="conta-estado"></p>
+            <div class="conta-acoes" id="conta-acoes"></div>
+          </div>
         </div>
       </div>
     </div>
@@ -476,6 +540,22 @@ a { color: var(--tinta); text-underline-offset: .2em; text-decoration-thickness:
   </div>
 </footer>
 
+<dialog class="conta-janela" id="conta-janela" aria-labelledby="conta-titulo">
+  <div class="conta-topo">
+    <h2 id="conta-titulo">Sua conta</h2>
+    <button type="button" class="conta-fechar" id="conta-fechar" aria-label="Fechar">×</button>
+  </div>
+  <form id="conta-form" novalidate>
+    <p class="conta-intro suave" id="conta-intro"></p>
+    <div class="conta-campo" id="campo-email"><label for="conta-email">E-mail</label><input type="email" id="conta-email" autocomplete="email" maxlength="254" required></div>
+    <div class="conta-campo" id="campo-senha"><label for="conta-senha">Senha</label><input type="password" id="conta-senha" minlength="10" maxlength="72" required><small class="suave" id="dica-senha">No mínimo 10 caracteres.</small></div>
+    <p class="conta-msg" id="conta-msg" role="status" aria-live="polite"></p>
+    <button type="submit" class="botao" id="conta-enviar"></button>
+    <p class="conta-links" id="conta-links"></p>
+  </form>
+  <p class="conta-privacidade suave">Guardamos o seu e-mail, a lista que você marcou e, se você enviar, os arquivos por 3 dias. Só a equipe do escritório vê os arquivos. Nada vai para outras empresas, e você pode apagar a conta quando quiser.</p>
+</dialog>
+
 <aside class="barra-wa" id="barra-wa" aria-label="Atalho para o WhatsApp"><a class="botao" data-wa="conversa" href="https://wa.me/5500900000000" tabindex="-1"><svg aria-hidden="true"><use href="#i-wa"/></svg>Marcar uma conversa</a></aside>
 
 <noscript><p style="padding:1rem;text-align:center">Para ver o horário e a lista de documentos, ative o JavaScript. Ou chame no WhatsApp: <a href="https://wa.me/5500900000000">wa.me/5500900000000</a></p></noscript>
@@ -548,8 +628,11 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#tipos").innerHTML = L.tipos.map((t, i) => `<div class="opcao"><input type="radio" name="tipo" id="tipo-${t.id}" value="${t.id}"${i === 0 ? " checked" : ""}><label for="tipo-${t.id}"><span>${esc(t.nome)}${t.detalhe ? `<small>${esc(t.detalhe)}</small>` : ""}</span></label></div>`).join("");
   const marcados = new Set();
   let anteriores = new Set();
+  let depoisDeMontar = () => {};
   function montar() {
     const tipo = L.tipos.find((t) => t.id === $('input[name="tipo"]:checked').value);
+    /* quem ainda não tem empresa não troca de contador: desmarca junto com o bloqueio */
+    if (tipo.id === "abrir") $("#troca").checked = false;
     const func = $("#funcionario").checked, troca = $("#troca").checked;
     const itens = [...tipo.itens, ...(func ? L.funcionario : []), ...(troca && tipo.id !== "abrir" ? L.troca : [])];
     $("#lista").innerHTML = itens.map((i) => `<li${anteriores.size && !anteriores.has(i.id) ? ' class="novo"' : ""}><input type="checkbox" id="doc-${i.id}" data-id="${i.id}"${marcados.has(i.id) ? " checked" : ""}><label for="doc-${i.id}"><span>${esc(i.texto)}</span>${i.detalhe ? `<small>${esc(i.detalhe)}</small>` : ""}</label></li>`).join("");
@@ -560,6 +643,7 @@ document.addEventListener("DOMContentLoaded", () => {
     msgBase = D.mensagens.documentos.replace("{tipo}", tipo.mensagem).replace("{extras}", extras ? ` ${extras}` : "");
     $("#nota-docs").textContent = tipo.nota || L.nota;
     contar();
+    depoisDeMontar();
   }
   let msgBase = "";
   function contar() {
@@ -575,6 +659,291 @@ document.addEventListener("DOMContentLoaded", () => {
     else montar();
   });
   montar();
+
+  /* ---- conta do cliente ----
+     Só aparece quando DADOS.conta tem o endereço e a chave pública do Supabase.
+     Sem biblioteca: conversa direto com a API do Supabase por fetch.
+     Segurança: a chave aqui é a pública (anon/publishable). Quem protege os dados
+     é a regra por usuário (RLS) no banco; veja seguranca/supabase.sql. */
+  const estadoLista = () => ({
+    tipo: $('input[name="tipo"]:checked').value,
+    funcionario: $("#funcionario").checked,
+    troca: $("#troca").checked,
+    marcados: [...marcados].slice(0, 60)
+  });
+  const aplicarLista = (d) => {
+    if (!d || typeof d !== "object") return;
+    const tipo = L.tipos.find((t) => t.id === d.tipo);
+    if (tipo) $(`#tipo-${tipo.id}`).checked = true;
+    $("#funcionario").checked = d.funcionario === true;
+    $("#troca").checked = d.troca === true;
+    const validos = new Set([...L.tipos.flatMap((t) => t.itens), ...L.funcionario, ...L.troca].map((i) => i.id));
+    marcados.clear();
+    (Array.isArray(d.marcados) ? d.marcados : []).forEach((id) => { if (typeof id === "string" && validos.has(id)) marcados.add(id); });
+    anteriores = new Set();
+    montar();
+  };
+  const CONTA = D.conta || {};
+  if (/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(CONTA.url || "") && String(CONTA.chavePublica || "").length > 20) iniciarConta();
+
+  function iniciarConta() {
+    const SITE = "contabilidade", GUARDA = "prumo-conta";
+    const VOLTA = location.origin + location.pathname;
+    const caixa = $("#conta"), janela = $("#conta-janela"), form = $("#conta-form");
+    let sessao = null, modo = "entrar", salvando = null;
+
+    async function req(caminho, { metodo = "GET", corpo, token, prefer } = {}) {
+      const cab = { apikey: CONTA.chavePublica, "Content-Type": "application/json" };
+      if (token) cab.Authorization = `Bearer ${token}`;
+      if (prefer) cab.Prefer = prefer;
+      const r = await fetch(CONTA.url + caminho, { method: metodo, headers: cab, body: corpo ? JSON.stringify(corpo) : undefined, credentials: "omit", cache: "no-store" });
+      const txt = await r.text();
+      let j = null; try { j = txt ? JSON.parse(txt) : null; } catch (e) { j = null; }
+      if (!r.ok) { const e = new Error("falha"); e.status = r.status; e.codigo = j && (j.error_code || j.code || j.error); throw e; }
+      return j;
+    }
+    function guardar(s, email) {
+      if (!s) { sessao = null; try { localStorage.removeItem(GUARDA); } catch (e) {} return; }
+      sessao = { token: s.access_token, renova: s.refresh_token, vence: Math.floor(Date.now() / 1000) + Math.min(Number(s.expires_in) || 3600, 3600), email: (s.user && s.user.email) || email || (sessao && sessao.email) || "" };
+      try { localStorage.setItem(GUARDA, JSON.stringify({ r: sessao.renova, e: sessao.email })); } catch (e) {}
+    }
+    async function renovar(refresh, email) { guardar(await req("/auth/v1/token?grant_type=refresh_token", { metodo: "POST", corpo: { refresh_token: refresh } }), email); }
+    async function token() {
+      if (!sessao) return null;
+      if (sessao.vence - 60 < Date.now() / 1000) await renovar(sessao.renova);
+      return sessao.token;
+    }
+
+    /* lista guardada */
+    async function carregar() {
+      const linhas = await req(`/rest/v1/preferencias?site=eq.${SITE}&select=dados`, { token: await token() });
+      if (Array.isArray(linhas) && linhas[0]) aplicarLista(linhas[0].dados);
+      else salvar();
+      carregarEnvios().catch(() => {});
+    }
+    function salvar() {
+      if (!sessao) return;
+      clearTimeout(salvando);
+      salvando = setTimeout(async () => {
+        try {
+          await req("/rest/v1/preferencias?on_conflict=user_id,site", { metodo: "POST", token: await token(), prefer: "resolution=merge-duplicates,return=minimal", corpo: { site: SITE, dados: estadoLista() } });
+          $("#conta-estado").textContent = `Lista guardada na conta ${sessao.email}. Use "Enviar arquivo" em cada item para mandar o documento direto ao escritório.`;
+        } catch (e) { $("#conta-estado").textContent = "Não deu para guardar agora. A lista continua aqui na tela."; }
+      }, 700);
+    }
+    $("#docs").addEventListener("change", salvar);
+
+    /* ---- envio de arquivos ----
+       Pasta privada "documentos" no Supabase: cada cliente só grava e lê a
+       própria pasta (RLS no Storage). O banco apaga tudo 3 dias depois.
+       Tipo e tamanho são conferidos aqui e de novo no servidor. */
+    const TIPOS = { "application/pdf": "pdf", "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/heic": "heic" };
+    const MAX = 10 * 1024 * 1024;
+    let envios = [], docAlvo = null;
+    const arquivo = document.createElement("input");
+    arquivo.type = "file"; arquivo.hidden = true; arquivo.tabIndex = -1;
+    arquivo.accept = ".pdf,.jpg,.jpeg,.png,.webp,.heic,application/pdf,image/jpeg,image/png,image/webp,image/heic";
+    document.body.append(arquivo);
+    const meuId = () => { try { return JSON.parse(atob(sessao.token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/"))).sub || ""; } catch (e) { return ""; } };
+    const ate = (d) => { const f = new Date(new Date(d).getTime() + 3 * 864e5); return f.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" }) + ", " + f.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" }); };
+    const nomeDoc = (li) => li.querySelector("label span").textContent;
+
+    async function carregarEnvios() {
+      if (!sessao) return;
+      const r = await req(`/rest/v1/envios?site=eq.${SITE}&select=id,doc_id,nome_arquivo,caminho,enviado,visto_em&order=enviado`, { token: await token() });
+      envios = Array.isArray(r) ? r : [];
+      pintarAnexos();
+    }
+    function pintarAnexos() {
+      $$("#lista li").forEach((li) => {
+        let box = li.querySelector(".anexo");
+        if (!sessao) { if (box) box.remove(); return; }
+        const id = li.querySelector("input").dataset.id, nome = nomeDoc(li);
+        if (!box) { box = document.createElement("div"); box.className = "anexo"; li.append(box); }
+        const meus = envios.filter((e) => e.doc_id === id);
+        box.innerHTML = meus.map((e) => `<p class="anexo-item"><span>${esc(e.nome_arquivo)}</span>${e.visto_em ? '<small class="ok">Conferido pelo escritório</small>' : `<small>Enviado. Fica guardado até ${ate(e.enviado)}.</small>`}<button type="button" data-remover="${esc(e.id)}">Remover<span class="sr"> ${esc(e.nome_arquivo)}</span></button></p>`).join("")
+          + `<button type="button" class="anexar" data-anexar="${esc(id)}">${meus.length ? "Enviar outro arquivo" : "Enviar arquivo"}<span class="sr"> de ${esc(nome)}</span></button><p class="anexo-msg" role="status" aria-live="polite"></p>`;
+      });
+    }
+    depoisDeMontar = pintarAnexos;
+    const aviso2 = (id, t, erro = false) => { const el = $(`#doc-${id}`)?.closest("li").querySelector(".anexo-msg"); if (el) { el.textContent = t; el.classList.toggle("erro", erro); } };
+
+    $("#lista").addEventListener("click", (e) => {
+      const a = e.target.closest("[data-anexar]"), r = e.target.closest("[data-remover]");
+      if (a) { docAlvo = a.dataset.anexar; arquivo.value = ""; arquivo.click(); }
+      if (r) remover(r.dataset.remover);
+    });
+
+    async function subir(caminho, f, tipo) {
+      const t = await token();
+      const r = await fetch(`${CONTA.url}/storage/v1/object/documentos/${caminho}`, { method: "POST", credentials: "omit", cache: "no-store", body: f,
+        headers: { apikey: CONTA.chavePublica, Authorization: `Bearer ${t}`, "Content-Type": tipo, "x-upsert": "false" } });
+      if (!r.ok) { const e = new Error("falha"); e.status = r.status; try { const j = await r.json(); e.status = Number(j.statusCode) || r.status; } catch (x) {} throw e; }
+    }
+
+    arquivo.addEventListener("change", async () => {
+      const f = arquivo.files[0], id = docAlvo;
+      if (!f || !id || !sessao) return;
+      const li = $(`#doc-${id}`).closest("li"), botao = li.querySelector(".anexar");
+      const ext = TIPOS[f.type] || (/\.heic$/i.test(f.name) ? "heic" : null);
+      if (!ext) return aviso2(id, "Envie PDF ou foto (JPG, PNG, WEBP ou HEIC).", true);
+      if (!f.size) return aviso2(id, "Esse arquivo está vazio.", true);
+      if (f.size > MAX) return aviso2(id, "Arquivo maior que 10 MB. Tente uma foto menor ou um PDF comprimido.", true);
+      const tipo = TIPOS[f.type] ? f.type : "image/heic";
+      const caminho = `${meuId()}/${crypto.randomUUID()}.${ext}`;
+      const nomeArq = f.name.normalize("NFC").replace(/[\u0000-\u001f\u007f]/g, "").slice(-200) || `arquivo.${ext}`;
+      botao.disabled = true; aviso2(id, "Enviando…");
+      let subiu = false;
+      try {
+        await subir(caminho, f, tipo); subiu = true;
+        await req("/rest/v1/envios", { metodo: "POST", token: await token(), prefer: "return=minimal",
+          corpo: { site: SITE, doc_id: id, doc_nome: nomeDoc(li).slice(0, 200), caminho, nome_arquivo: nomeArq, tamanho: f.size, tipo } });
+        if (!marcados.has(id)) { marcados.add(id); $(`#doc-${id}`).checked = true; contar(); salvar(); }
+        await carregarEnvios();
+        aviso2(id, "Arquivo enviado. O escritório já pode ver.");
+      } catch (e) {
+        if (subiu) { try { await req(`/storage/v1/object/documentos/${caminho}`, { metodo: "DELETE", token: await token() }); } catch (x) {} }
+        botao.disabled = false;
+        aviso2(id, e.status === 413 ? "Arquivo maior que 10 MB." : (e.status === 400 || e.status === 403) ? "Não aceitamos esse arquivo, ou você passou de 30 envios hoje." : "Não deu para enviar agora. Tente de novo.", true);
+      }
+    });
+
+    async function remover(eid) {
+      const e = envios.find((x) => x.id === eid); if (!e) return;
+      try {
+        await req(`/storage/v1/object/documentos/${e.caminho}`, { metodo: "DELETE", token: await token() });
+        await req(`/rest/v1/envios?id=eq.${encodeURIComponent(eid)}`, { metodo: "DELETE", token: await token() });
+        await carregarEnvios();
+        aviso2(e.doc_id, "Arquivo removido.");
+      } catch (x) { aviso2(e.doc_id, "Não deu para remover agora. Tente de novo.", true); }
+    }
+
+    /* área embaixo da lista */
+    const topoBotao = $("#botao-conta");
+    topoBotao.addEventListener("click", () => {
+      if (!sessao) return abrir("entrar");
+      caixa.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      const primeiro = $("#conta-acoes button"); if (primeiro) primeiro.focus({ preventScroll: true });
+    });
+    function pintar() {
+      caixa.hidden = false;
+      topoBotao.hidden = false;
+      topoBotao.querySelector("span").textContent = sessao ? "Minha conta" : "Entrar";
+      const acoes = $("#conta-acoes");
+      if (sessao) {
+        $("#conta-estado").textContent = `Lista guardada na conta ${sessao.email}. Use "Enviar arquivo" em cada item para mandar o documento direto ao escritório.`;
+        acoes.innerHTML = '<button type="button" data-abrir="sair">Sair</button><button type="button" data-abrir="apagar">Apagar minha conta</button>';
+      } else {
+        $("#conta-estado").textContent = "Quer continuar a lista depois ou em outro aparelho?";
+        acoes.innerHTML = '<button type="button" data-abrir="entrar">Entrar</button><button type="button" data-abrir="criar">Criar conta para guardar</button>';
+      }
+    }
+    caixa.addEventListener("click", (e) => { const b = e.target.closest("[data-abrir]"); if (b) b.dataset.abrir === "sair" ? sair() : abrir(b.dataset.abrir); });
+
+    /* janela */
+    const MODOS = {
+      entrar: { titulo: "Entrar", intro: "Entre para recuperar a lista que você guardou.", botao: "Entrar", autoSenha: "current-password", links: [["esqueci", "Esqueci a senha"], ["criar", "Criar conta"]] },
+      criar: { titulo: "Criar conta", intro: "A conta guarda a lista de documentos. Enviamos um link para confirmar o e-mail.", botao: "Criar conta", autoSenha: "new-password", links: [["entrar", "Já tenho conta"]] },
+      esqueci: { titulo: "Esqueci a senha", intro: "Enviamos um link para criar uma senha nova.", botao: "Enviar link", autoSenha: null, links: [["entrar", "Voltar para entrar"]] },
+      nova: { titulo: "Senha nova", intro: "Escolha a senha nova da sua conta.", botao: "Salvar senha", autoSenha: "new-password", email: false, links: [] },
+      apagar: { titulo: "Apagar minha conta", intro: "Isso apaga o seu e-mail e a lista guardada. Não dá para desfazer.", botao: "Apagar de vez", autoSenha: null, email: false, perigo: true, links: [] }
+    };
+    function abrir(m, msg = "", erro = false) {
+      modo = m; const M = MODOS[m];
+      $("#conta-titulo").textContent = M.titulo;
+      $("#conta-intro").textContent = M.intro;
+      $("#campo-email").hidden = M.email === false;
+      $("#conta-email").required = M.email !== false;
+      $("#campo-senha").hidden = !M.autoSenha;
+      $("#conta-senha").required = !!M.autoSenha;
+      if (M.autoSenha) $("#conta-senha").autocomplete = M.autoSenha;
+      $("#dica-senha").hidden = M.autoSenha !== "new-password";
+      $("#conta-senha").value = "";
+      $("#conta-enviar").textContent = M.botao;
+      $("#conta-enviar").classList.toggle("perigo", !!M.perigo);
+      $("#conta-links").innerHTML = M.links.map(([k, t]) => `<button type="button" data-modo="${k}">${t}</button>`).join("");
+      aviso(msg, erro);
+      if (!janela.open) janela.showModal();
+      (M.email === false ? (M.autoSenha ? $("#conta-senha") : $("#conta-enviar")) : $("#conta-email")).focus();
+    }
+    function aviso(t, erro = false) { const el = $("#conta-msg"); el.textContent = t; el.classList.toggle("erro", erro); }
+    $("#conta-links").addEventListener("click", (e) => { const b = e.target.closest("[data-modo]"); if (b) abrir(b.dataset.modo); });
+    $("#conta-fechar").addEventListener("click", () => janela.close());
+    janela.addEventListener("click", (e) => { if (e.target === janela) janela.close(); });
+
+    const ERROS = {
+      invalid_credentials: "E-mail ou senha não conferem.",
+      invalid_grant: "E-mail ou senha não conferem.",
+      email_not_confirmed: "Falta confirmar o e-mail. Abra o link que enviamos.",
+      weak_password: "Senha fraca. Use pelo menos 10 caracteres, misturando letras e números.",
+      same_password: "A senha nova precisa ser diferente da atual.",
+      over_email_send_rate_limit: "Muitos e-mails seguidos. Espere alguns minutos.",
+      over_request_rate_limit: "Muitas tentativas. Espere alguns minutos."
+    };
+    const textoErro = (e) => ERROS[e.codigo] || (e.status === 429 ? ERROS.over_request_rate_limit : "Não deu certo agora. Tente de novo em instantes.");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = $("#conta-email").value.trim().toLowerCase(), senha = $("#conta-senha").value;
+      const M = MODOS[modo];
+      if (M.email !== false && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return aviso("Confira o e-mail.", true);
+      if (M.autoSenha === "new-password" && senha.length < 10) return aviso("A senha precisa ter pelo menos 10 caracteres.", true);
+      if (M.autoSenha === "current-password" && !senha) return aviso("Digite a senha.", true);
+      const botao = $("#conta-enviar"); botao.disabled = true; aviso("Um momento…");
+      const volta = encodeURIComponent(VOLTA);
+      try {
+        if (modo === "entrar") {
+          guardar(await req("/auth/v1/token?grant_type=password", { metodo: "POST", corpo: { email, password: senha } }), email);
+          janela.close(); pintar(); await carregar();
+        } else if (modo === "criar") {
+          const r = await req(`/auth/v1/signup?redirect_to=${volta}`, { metodo: "POST", corpo: { email, password: senha } });
+          if (r && r.access_token) { guardar(r, email); janela.close(); pintar(); salvar(); }
+          else aviso(`Se o e-mail estiver certo, chega um link em ${email}. Abra para ativar a conta.`);
+        } else if (modo === "esqueci") {
+          await req(`/auth/v1/recover?redirect_to=${volta}`, { metodo: "POST", corpo: { email } });
+          aviso("Se houver conta com esse e-mail, enviamos um link para criar a senha nova.");
+        } else if (modo === "nova") {
+          await req("/auth/v1/user", { metodo: "PUT", token: await token(), corpo: { password: senha } });
+          janela.close(); pintar(); await carregar();
+        } else if (modo === "apagar") {
+          for (const e of envios) { try { await req(`/storage/v1/object/documentos/${e.caminho}`, { metodo: "DELETE", token: await token() }); } catch (x) {} }
+          await req("/rest/v1/rpc/apagar_minha_conta", { metodo: "POST", token: await token(), corpo: {} });
+          guardar(null); envios = []; janela.close(); pintar(); pintarAnexos();
+          $("#conta-estado").textContent = "Conta apagada. A lista continua só aqui na tela.";
+        }
+      } catch (err) {
+        /* no esqueci a resposta é sempre a mesma, para não revelar se o e-mail tem conta */
+        if (modo === "esqueci" && err.status !== 429) aviso("Se houver conta com esse e-mail, enviamos um link para criar a senha nova.");
+        else aviso(textoErro(err), true);
+      } finally { botao.disabled = false; }
+    });
+
+    async function sair() {
+      try { await req("/auth/v1/logout?scope=local", { metodo: "POST", token: await token() }); } catch (e) {}
+      guardar(null); envios = []; pintar(); pintarAnexos();
+    }
+
+    /* volta do link do e-mail (confirmação ou senha nova) */
+    async function comecar() {
+      const h = new URLSearchParams(location.hash.slice(1));
+      if (h.has("access_token") || h.has("error")) {
+        history.replaceState(null, "", location.pathname + location.search + "#documentos");
+        if (h.has("error")) { pintar(); return abrir("entrar", "O link expirou ou já foi usado. Peça outro.", true); }
+        guardar({ access_token: h.get("access_token"), refresh_token: h.get("refresh_token"), expires_in: h.get("expires_in") });
+        try { const u = await req("/auth/v1/user", { token: sessao.token }); sessao.email = (u && u.email) || ""; guardar({ access_token: sessao.token, refresh_token: sessao.renova, expires_in: 3600 }, sessao.email); }
+        catch (e) { guardar(null); pintar(); return; }
+        pintar();
+        if (h.get("type") === "recovery") return abrir("nova");
+        return carregar().catch(() => {});
+      }
+      let salvo = null; try { salvo = JSON.parse(localStorage.getItem(GUARDA) || "null"); } catch (e) {}
+      if (salvo && typeof salvo.r === "string") {
+        try { await renovar(salvo.r, salvo.e); pintar(); await carregar(); return; } catch (e) { guardar(null); }
+      }
+      pintar();
+    }
+    comecar();
+  }
 
   /* ---- porte ---- */
   $("#tabela-porte tbody").innerHTML = D.porte.linhas.map((l) => `<tr><th scope="row">${esc(l.porte)}</th><td>${l.link ? `<a href="${esc(l.link)}" target="_blank" rel="noopener">${esc(l.faixa)}</a>` : esc(l.faixa).replace(/\[(.+?)\]/g, '<span class="valor">$1</span>')}</td></tr>`).join("");
@@ -627,6 +996,10 @@ document.addEventListener("DOMContentLoaded", () => {
    ====================================================================== */
 window.DADOS = {
   nome: "Prumo Contabilidade",
+  /* Conta do cliente (opcional). Vazio = sem login, o site funciona igual.
+     Use só a Project URL e a chave PÚBLICA (anon/publishable) do Supabase.
+     Nunca cole aqui a chave service_role/secret nem a senha do banco. */
+  conta: { url: "https://eabvdjzrvbedexyokobh.supabase.co", chavePublica: "sb_publishable_SiSYcq0uKolPawbVsvcxLA_YiUPlATi" },
   tipo: "contador para pequena empresa",
   whatsapp: "5500900000000",               // só números: 55 + DDD + número
   fusoHorario: "America/Sao_Paulo",
