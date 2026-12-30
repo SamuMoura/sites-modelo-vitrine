@@ -171,7 +171,6 @@ a { color: inherit; text-underline-offset: .2em; }
     padding: .5rem; border-radius: 18px; background: var(--porcelana); color: var(--torra);
     box-shadow: 0 20px 40px -12px rgba(0,0,0,.5);
     transform-origin: top right;
-    animation: menu-entra 200ms var(--ease-out);
   }
   .topo nav.aberto ul a:not(.botao) { padding: .65rem 1rem; border-radius: 12px; font-size: 1.125rem; min-height: 48px; }
   .topo nav.aberto ul a:not(.botao):hover { background: var(--porcelana-2); text-decoration: none; }
@@ -188,7 +187,6 @@ a { color: inherit; text-underline-offset: .2em; }
   .abertura .acao { order: 3; }
   .topo .marca { white-space: nowrap; font-size: 1.3rem; }
 }
-@keyframes menu-entra { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
 
 /* ============ ABERTURA ============ */
 .abertura {
@@ -525,6 +523,26 @@ a { color: inherit; text-underline-offset: .2em; }
 }
 @media (forced-colors: active) {
   .botao, .chip label, .selo { border: 2px solid ButtonText; }
+}
+/* ============ TOQUE E MOVIMENTO (refino) ============
+   Resposta no toque, sem atraso de clique duplo; perguntas abrem e fecham
+   de forma contínua (dá para inverter no meio); o menu é animado pelo JS. */
+a, button, summary, label, input, select, textarea { touch-action: manipulation; }
+.perguntas summary { -webkit-tap-highlight-color: transparent; transition: opacity 200ms ease; }
+.perguntas summary:active { opacity: .7; transition-duration: 0s; }
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .perguntas details::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete;
+  }
+  .perguntas details[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .perguntas details::details-content { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .selo, .botao-menu { background: var(--torra); -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 </style>
 </head>
@@ -955,17 +973,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---- menu no celular ---- */
   const nav = $("#nav"), bm = $(".botao-menu");
-  const fecharMenu = (foco) => { nav.classList.remove("aberto"); bm.setAttribute("aria-expanded", "false"); bm.textContent = "Menu"; if (foco) bm.focus(); };
+  /* Menu entra e sai pelo mesmo caminho e começa de onde está na tela:
+     dá para reabrir no meio do fechamento sem pulo. */
+  const listaMenu = $("#menu-lista");
+  const ESCONDIDO = { opacity: 0, transform: "scale(.96) translateY(-4px)" };
+  let animMenu = null;
+  const moverMenu = (abrir) => {
+    const leve = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fora = leve ? { opacity: 0, transform: "none" } : ESCONDIDO;
+    const cs = getComputedStyle(listaMenu);
+    const de = nav.classList.contains("aberto") ? { opacity: cs.opacity, transform: cs.transform } : fora;
+    if (animMenu) animMenu.cancel();
+    nav.classList.add("aberto");
+    const anim = listaMenu.animate([de, abrir ? { opacity: 1, transform: "none" } : fora],
+      { duration: leve ? 120 : abrir ? 220 : 160, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: abrir ? "none" : "forwards" });
+    animMenu = anim;
+    anim.onfinish = () => { if (animMenu === anim) animMenu = null; if (!abrir) { nav.classList.remove("aberto"); anim.cancel(); } };
+  };
+  const fecharMenu = (foco) => { moverMenu(false); bm.setAttribute("aria-expanded", "false"); bm.textContent = "Menu"; if (foco) bm.focus(); };
   bm.addEventListener("click", () => {
-    const abrir = !nav.classList.contains("aberto");
-    nav.classList.toggle("aberto", abrir);
+    const abrir = bm.getAttribute("aria-expanded") !== "true";
+    moverMenu(abrir);
     bm.setAttribute("aria-expanded", String(abrir));
     bm.textContent = abrir ? "Fechar" : "Menu";
     if (abrir) $("#menu-lista a").focus();
   });
   $("#menu-lista").addEventListener("click", (e) => { if (e.target.closest("a")) fecharMenu(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("aberto")) fecharMenu(true); });
-  document.addEventListener("click", (e) => { if (nav.classList.contains("aberto") && !nav.contains(e.target)) fecharMenu(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bm.getAttribute("aria-expanded") === "true") fecharMenu(true); });
+  document.addEventListener("click", (e) => { if (bm.getAttribute("aria-expanded") === "true" && !nav.contains(e.target)) fecharMenu(false); });
 
   /* ---- barra do WhatsApp aparece depois da abertura (só no celular) ---- */
   const barra = $("#barra-wa"), abertura = $(".abertura"), rodape = $(".rodape");

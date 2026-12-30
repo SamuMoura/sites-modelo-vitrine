@@ -302,6 +302,23 @@ a { color: var(--petroleo); text-underline-offset: .2em; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
 @media (forced-colors: active) { .botao, .opcao label { border: 2px solid ButtonText; } }
+/* ============ TOQUE E MOVIMENTO (refino) ============
+   Resposta no toque, sem atraso de clique duplo; perguntas abrem e fecham
+   de forma contínua (dá para inverter no meio); o menu é animado pelo JS. */
+a, button, summary, label, input, select, textarea { touch-action: manipulation; }
+.perguntas summary { -webkit-tap-highlight-color: transparent; transition: opacity 200ms ease; }
+.perguntas summary:active { opacity: .7; transition-duration: 0s; }
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .perguntas details::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete;
+  }
+  .perguntas details[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .perguntas details::details-content { transition: none; }
+}
 </style>
 </head>
 <body>

@@ -178,12 +178,11 @@ a { color: inherit; text-underline-offset: .2em; }
     display: grid; position: absolute; right: 0; top: calc(100% + .5rem); z-index: 40; gap: 0;
     width: min(17rem, calc(100vw - 2 * var(--margem))); padding: .5rem; border-radius: 14px;
     background: var(--vinho); color: var(--porcelana); box-shadow: 0 24px 40px -14px rgba(58,13,34,.6);
-    transform-origin: top right; animation: menu-entra 200ms var(--ease-out);
+    transform-origin: top right;
   }
   .menu.aberto ul a { min-height: 48px; padding: .4rem .9rem; border-radius: 10px; font-size: 1.125rem; }
   .menu.aberto ul a:hover { background: var(--vinho-2); text-decoration: none; }
 }
-@keyframes menu-entra { from { opacity: 0; transform: scale(.96) translateY(-4px); } }
 
 /* ============ SIMULADOR ============ */
 .sim-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
@@ -359,6 +358,23 @@ a { color: inherit; text-underline-offset: .2em; }
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; }
 }
 @media (forced-colors: active) { .botao, .pilula label, .cor label { border: 2px solid ButtonText; } }
+/* ============ TOQUE E MOVIMENTO (refino) ============
+   Resposta no toque, sem atraso de clique duplo; perguntas abrem e fecham
+   de forma contínua (dá para inverter no meio); o menu é animado pelo JS. */
+a, button, summary, label, input, select, textarea { touch-action: manipulation; }
+.perguntas summary { -webkit-tap-highlight-color: transparent; transition: opacity 200ms ease; }
+.perguntas summary:active { opacity: .7; transition-duration: 0s; }
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  .perguntas details::details-content {
+    block-size: 0; overflow: clip;
+    transition: block-size 320ms var(--ease-out), content-visibility 320ms allow-discrete;
+  }
+  .perguntas details[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .perguntas details::details-content { transition: none; }
+}
 </style>
 </head>
 <body>
@@ -717,15 +733,32 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---- menu no celular ---- */
   const menu = $("#menu"), bm = $(".botao-menu");
-  const fechar = (foco) => { menu.classList.remove("aberto"); bm.setAttribute("aria-expanded", "false"); bm.textContent = "Menu"; if (foco) bm.focus(); };
+  /* Menu entra e sai pelo mesmo caminho e começa de onde está na tela:
+     dá para reabrir no meio do fechamento sem pulo. */
+  const listaMenu = $("#menu-lista");
+  const ESCONDIDO = { opacity: 0, transform: "scale(.96) translateY(-4px)" };
+  let animMenu = null;
+  const moverMenu = (abrir) => {
+    const leve = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const fora = leve ? { opacity: 0, transform: "none" } : ESCONDIDO;
+    const cs = getComputedStyle(listaMenu);
+    const de = menu.classList.contains("aberto") ? { opacity: cs.opacity, transform: cs.transform } : fora;
+    if (animMenu) animMenu.cancel();
+    menu.classList.add("aberto");
+    const anim = listaMenu.animate([de, abrir ? { opacity: 1, transform: "none" } : fora],
+      { duration: leve ? 120 : abrir ? 220 : 160, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: abrir ? "none" : "forwards" });
+    animMenu = anim;
+    anim.onfinish = () => { if (animMenu === anim) animMenu = null; if (!abrir) { menu.classList.remove("aberto"); anim.cancel(); } };
+  };
+  const fechar = (foco) => { moverMenu(false); bm.setAttribute("aria-expanded", "false"); bm.textContent = "Menu"; if (foco) bm.focus(); };
   bm.addEventListener("click", () => {
-    const abrir = !menu.classList.contains("aberto");
-    menu.classList.toggle("aberto", abrir); bm.setAttribute("aria-expanded", String(abrir)); bm.textContent = abrir ? "Fechar" : "Menu";
+    const abrir = bm.getAttribute("aria-expanded") !== "true";
+    moverMenu(abrir); bm.setAttribute("aria-expanded", String(abrir)); bm.textContent = abrir ? "Fechar" : "Menu";
     if (abrir) $("#menu-lista a").focus();
   });
   $("#menu-lista").addEventListener("click", (e) => { if (e.target.closest("a")) fechar(false); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.classList.contains("aberto")) fechar(true); });
-  document.addEventListener("click", (e) => { if (menu.classList.contains("aberto") && !menu.contains(e.target)) fechar(false); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && bm.getAttribute("aria-expanded") === "true") fechar(true); });
+  document.addEventListener("click", (e) => { if (bm.getAttribute("aria-expanded") === "true" && !menu.contains(e.target)) fechar(false); });
 
   /* ---- barra fixa: aparece depois da abertura, some no simulador e no rodapé ---- */
   const barra = $("#barra-wa");
